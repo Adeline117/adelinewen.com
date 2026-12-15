@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
       // Arena's method lives on arenafi.org; the page that retold it here is gone
       { source: "/arena", destination: "https://arenafi.org/methodology", permanent: true },
       { source: "/zh/arena", destination: "https://arenafi.org/methodology", permanent: true },
+      // the research page is gone too: its chapter on the home page is the one account
+      { source: "/research", destination: "/#research", permanent: true },
+      { source: "/zh/research", destination: "/zh#research", permanent: true },
       // one address for the whole site: www.adelinewen.com serves nothing of its own
       { source: "/:path*", has: [{ type: "host", value: "www.adelinewen.com" }], destination: "https://adelinewen.com/:path*", permanent: true },
     ];
