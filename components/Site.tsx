@@ -5,7 +5,7 @@ import PhotoStrip from "./PhotoStrip";
 import PhotoWall from "./PhotoWall";
 import SybilMap from "./SybilMap";
 import Cite from "./Cite";
-import { BIB } from "./papers";
+import { BIB, PROFILES } from "./papers";
 import OffClock from "./OffClock";
 import Leaderboard from "./Leaderboard";
 import type { Board } from "@/lib/arena";
@@ -652,6 +652,17 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
               </li>
             ))}
           </ul>
+          <p className="profiles">
+            {lang === "zh" ? "学术主页" : "Profiles"}
+            {PROFILES.map((x) => (
+              <span key={x.name}>
+                {" · "}
+                <a className="tlink" href={x.href} target="_blank" rel="noopener noreferrer">
+                  {x.name}
+                </a>
+              </span>
+            ))}
+          </p>
           <SybilMap lang={lang} />
         </>,
       )}
