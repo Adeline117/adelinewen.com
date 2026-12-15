@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://adelinewen.com"),
   title: "Adeline Wen | Researcher & Builder",
   description:
-    "Adeline Wen: research assistant at the UW CAIS Lab working on airdrop Sybil detection, and independent developer of arenafi.org, a ranking of crypto traders.",
+    "Adeline Wen: research assistant at the UW CAIS Lab working on airdrop Sybil detection, and independent developer of arenafi.org, a crypto trader ranking.",
   keywords: [
     "Adeline Wen",
     "blockchain research",
