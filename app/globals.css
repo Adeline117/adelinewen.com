@@ -703,6 +703,9 @@ a.toggle { display: inline-flex; align-items: center; justify-content: center; t
 .cite button { margin-top: 8px; padding: 0; background: none; border: 0; cursor: pointer; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--ink); }
 @media (hover: hover) { .cite summary:hover { color: var(--ink); } }
 .page-links { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 24px; }
+/* the publication directories, one mono line under the papers */
+.ablock .profiles { margin-top: 12px; padding-left: 29px; max-width: none; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); line-height: 2; }
+:lang(zh) .ablock .profiles { letter-spacing: 0.08em; }
 .page-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 32px; margin: 0 var(--gutter); padding: 24px 0 48px; border-top: 1px solid var(--line); }
 .page-foot .more { margin-top: 0; }
 .page-colophon { margin-left: auto; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); }
