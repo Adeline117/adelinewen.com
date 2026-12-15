@@ -44,7 +44,7 @@
   --dur: 0.7s;       /* reveals · weight breathe */
   --dur-fast: 0.25s; /* hover · micro-interactions */
   --stagger: 0.08s;  /* one step of a staggered reveal */
-  --dur-draw: 1.2s;  /* pen strokes and ink-ins: the cover ∞, the map, the pipa strings */
+  --dur-draw: 1.2s;  /* pen strokes and ink-ins: the map, the pipa strings */
   /* corners: one small radius + one pill. Nothing in between. */
   --r: 10px;
   --pill: 100px;
@@ -226,16 +226,7 @@ nav .links button.active::after { transform: scaleX(1); }
       var(--cm) right 0 bottom 28px / 18px 1px no-repeat, var(--cm) right 28px bottom 0 / 1px 18px no-repeat;
   }
 }
-/* the cover ∞: one pen stroke, inked through the same bleed filter as Arena's mark */
 .cover-foot .hint { display: inline-flex; align-items: center; gap: 14px; }
-.cover-mark { width: 34px; height: 18px; flex: none; overflow: visible; }
-.cover-mark path { fill: none; stroke: var(--ink); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: penStroke var(--dur-draw) var(--ease) 1.1s forwards; }
-@keyframes penStroke { to { stroke-dashoffset: 0; } }
-/* once drawn, a glint of paper runs round the ∞ for good: the mark that means "without end" */
-.cover-mark .inf-glint, .inf-mark .inf-glint { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.05 0.95; stroke-dashoffset: 0; opacity: 0; animation: glintIn var(--dur) var(--ease) 2.6s forwards, glint 9s linear 2.6s infinite; }
-.arena-sign .inf-mark .inf-glint { stroke: var(--news); stroke-width: 2.6; animation-delay: 0s, 0s; }
-@keyframes glint { to { stroke-dashoffset: -1; } }
-@keyframes glintIn { to { opacity: 0.75; } }
 @keyframes hintFloat { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } } /* starts and ends at rest: no jump */
 .cover-foot .hint, .cover-foot .cta { white-space: nowrap; }
 .cover-foot .cta { font-family: var(--font-mono), monospace; font-size: var(--fs-label); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: var(--pill); padding: 12px 24px; cursor: pointer; transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
@@ -682,9 +673,8 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 /* the section lands on this line: set as a statement, one step above the body scale */
 .arena-vision { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); padding-right: max(0px, calc(100% - 34ch)); font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-2xl); font-weight: 330; line-height: 1.22; letter-spacing: -0.015em; color: var(--ink); }
 .arena-vision em { font-style: italic; color: var(--ink); }
-/* product signature lockup at the section exit — Arena's ∞ mark + wordmark, in ink */
+/* product signature at the section exit — Arena's wordmark, in ink */
 .arena-sign { display: flex; align-items: center; gap: 14px; margin-top: 48px; flex-wrap: wrap; }
-.arena-sign .inf-mark { width: 40px; height: 21px; color: var(--ink); flex: none; filter: url(#ink); }
 .arena-sign .wm { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); line-height: 1; }
 .arena-sign .sign-links { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-left: 8px; }
 .arena-sign .more { margin: 0; }
