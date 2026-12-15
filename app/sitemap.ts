@@ -20,14 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, lastModified, changeFrequency: "weekly", priority: 1, alternates: { languages }, images },
     { url: `${SITE}/zh`, lastModified, changeFrequency: "weekly", priority: 0.8, alternates: { languages }, images },
-    // the research in full, a page of its own so a search for it lands there
-    ...(["research"] as const).flatMap((p) => {
-      const pair = { en: `${SITE}/${p}`, zh: `${SITE}/zh/${p}` };
-      return [
-        { url: pair.en, lastModified, changeFrequency: "monthly" as const, priority: 0.9, alternates: { languages: pair } },
-        { url: pair.zh, lastModified, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages: pair } },
-      ];
-    }),
     // the papers themselves, so Google Scholar and search can index the PDFs directly
     ...["Wen2026-HasciDB-NBC.pdf", "Zastrow2026-Airdrop-Governance-SMC.pdf"].map((f) => ({
       url: `${SITE}/papers/${f}`,
