@@ -7,8 +7,6 @@ import SybilMap from "./SybilMap";
 import Cite from "./Cite";
 import { BIB, PROFILES } from "./papers";
 import OffClock from "./OffClock";
-import Leaderboard from "./Leaderboard";
-import type { Board } from "@/lib/arena";
 import { GALLERY, type Shot } from "./gallery";
 import { flushSync } from "react-dom";
 import { useTheme } from "./useTheme";
@@ -294,7 +292,7 @@ const COPY: Record<
   },
 };
 
-export default function Site({ routeLang, board }: { routeLang?: Lang; board: Board }) {
+export default function Site({ routeLang }: { routeLang?: Lang }) {
   const [active, setActive] = useState(-1); // -1 = the cover
   const { dark, flipTheme } = useTheme();
   const [lang, setLang] = useState<Lang>(routeLang ?? "en");
@@ -614,7 +612,7 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
         </>,
       )}
 
-      {/* 04, Arena: the product shown by its own leaderboard */}
+      {/* 04, Arena: what it is, and the way to it */}
       <section className="sec arena-sec" id="arena" data-i={3} ref={(el) => {
         secRefs.current[3] = el;
       }}>
@@ -622,9 +620,6 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
           <div className="label">{t.arena.label}</div>
           <h2>{t.arena.title}</h2>
           <p className="lead">{t.arena.lead}</p>
-
-          {/* the product itself, typeset from arenafi.org's public leaderboard */}
-          <Leaderboard board={board} lang={lang} />
 
           <a className="more" href={t.arena.more.href} target="_blank" rel="noopener noreferrer">
             {t.arena.more.text}
