@@ -440,6 +440,8 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 /* the publication directories, one mono line under the papers, in line with their titles */
 .profiles { margin-top: 12px; padding-left: 29px; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); line-height: 2; }
 :lang(zh) .profiles { letter-spacing: 0.08em; }
+/* phones: the line wraps, so gaps separate the items and no dot is stranded at a line end */
+@media (max-width: 600px) { .profiles { display: flex; flex-wrap: wrap; gap: 0 18px; } .profiles .sep { display: none; } }
 .smap { margin: 40px 0 0; }
 @media (min-width: 821px) { .smap { margin-left: 28px; } }
 .smap svg { display: block; width: 100%; height: auto; overflow: visible; }
