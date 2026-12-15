@@ -14,14 +14,6 @@ const ext = (href: string, text: ReactNode) => (
   </a>
 );
 
-// the publication directories that list this work, shown as one quiet line under the papers
-const PROFILES = [
-  { name: "Google Scholar", href: "https://scholar.google.com/citations?user=X6EbkcYAAAAJ" },
-  { name: "dblp", href: "https://dblp.org/pid/451/6170.html" },
-  { name: "ORCID", href: "https://orcid.org/0009-0004-9390-1381" },
-  { name: "Semantic Scholar", href: "https://www.semanticscholar.org/author/2589185655" },
-];
-
 const COPY: Record<
   Lang,
   {
@@ -32,7 +24,6 @@ const COPY: Record<
     ind: { h: string; intro: string; rows: { name: string; rule: string; what: string }[] };
     cross: { h: string; p: string };
     papers: { h: string; items: { y: string; h: string; d?: string; pdf?: string; bib?: string }[] };
-    profiles: string;
     links: { href: string; text: string }[];
     next: { href: string; text: string };
     other: string;
@@ -79,7 +70,6 @@ const COPY: Record<
         { y: "Poster · INFORMS Annual Meeting 2026", h: "When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts" },
       ],
     },
-    profiles: "Profiles",
     links: [
       { href: "https://hascidb.org", text: "Look up an address ↗" },
       { href: "https://hascidb.org/methodology", text: "How HasciDB scores ↗" },
@@ -127,7 +117,6 @@ const COPY: Record<
         { y: "海报 · INFORMS 年会 2026", h: "When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts" },
       ],
     },
-    profiles: "学术主页",
     links: [
       { href: "https://hascidb.org", text: "查询一个地址 ↗" },
       { href: "https://hascidb.org/methodology", text: "HasciDB 的评分方法 ↗" },
@@ -203,35 +192,24 @@ export default function ResearchPage({ lang }: { lang: Lang }) {
 
           <div className="ablock">
             <h2>{t.papers.h}</h2>
-            <div className="abody">
-              <ul className="tl">
-                {t.papers.items.map((p) => (
-                  <li key={p.h}>
-                    <div className="y">{p.y}</div>
-                    <div className="h">
-                      {p.pdf ? (
-                        <a className="ilink pdf" href={p.pdf} download>
-                          {p.h}
-                        </a>
-                      ) : (
-                        p.h
-                      )}
-                    </div>
-                    {p.d && <div className="dsc">{p.d}</div>}
-                    {p.bib && <Cite bib={p.bib} lang={lang} />}
-                  </li>
-                ))}
-              </ul>
-              <p className="profiles">
-                {t.profiles}
-                {PROFILES.map((x) => (
-                  <span key={x.name}>
-                    {" · "}
-                    {ext(x.href, x.name)}
-                  </span>
-                ))}
-              </p>
-            </div>
+            <ul className="tl abody">
+              {t.papers.items.map((p) => (
+                <li key={p.h}>
+                  <div className="y">{p.y}</div>
+                  <div className="h">
+                    {p.pdf ? (
+                      <a className="ilink pdf" href={p.pdf} download>
+                        {p.h}
+                      </a>
+                    ) : (
+                      p.h
+                    )}
+                  </div>
+                  {p.d && <div className="dsc">{p.d}</div>}
+                  {p.bib && <Cite bib={p.bib} lang={lang} />}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="page-links">
