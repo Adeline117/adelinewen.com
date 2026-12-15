@@ -131,33 +131,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 :root[data-paper="stage"] body.dark { --p0: #1c160e; --p1: #18120b; --p2: #100c06; }
 /* the lamp: a wide, soft pool of light on the sheet that glides after the pointer (Lamp.tsx) */
 .lamp { position: fixed; left: 0; top: 0; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, var(--lamp), var(--lamp-half) 8%, transparent 20%, var(--shade) 38%); will-change: transform; transition: background var(--dur) var(--ease); }
-/* ink wash: three faint blooms of the page's own ink drifting over the sheet, slowly
-   enough to read as weather, not motion; the scroll nudges them too. One composited
-   layer moved by transform (no repaint per frame); still under reduced motion. */
-body::after {
-  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(closest-side at 28% 34%, color-mix(in srgb, var(--ink) var(--wash), transparent), transparent),
-    radial-gradient(closest-side at 74% 62%, color-mix(in srgb, var(--ink) calc(var(--wash) * 0.8), transparent), transparent),
-    radial-gradient(closest-side at 52% 82%, color-mix(in srgb, var(--ink) calc(var(--wash) * 0.6), transparent), transparent);
-  background-size: 62% 58%, 70% 64%, 54% 50%;
-  background-position: 18% 22%, 82% 58%, 46% 92%;
-  background-repeat: no-repeat;
-  --wash: 8%;
-  animation: inkDrift 90s ease-in-out infinite alternate;
-}
-body.dark::after { --wash: 7%; }
-@keyframes inkDrift {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  33% { transform: translate3d(6vw, -4vh, 0) rotate(4deg) scale(1.06); }
-  66% { transform: translate3d(-5vw, 5vh, 0) rotate(-3deg) scale(0.97); }
-  100% { transform: translate3d(3vw, 7vh, 0) rotate(5deg) scale(1.04); }
-}
-@supports (animation-timeline: scroll()) {
-  body::after { animation: inkDrift 90s ease-in-out infinite alternate, inkScroll linear both; animation-timeline: auto, scroll(root); }
-  @keyframes inkScroll { from { translate: 0 0; } to { translate: -4vw -10vh; } }
-}
-@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
 .mono { font-family: var(--font-mono), monospace; }
 
 /* inverted selection — ink paper swap */
