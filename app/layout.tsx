@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://adelinewen.com"),
   title: "Adeline Wen | Researcher & Builder",
   description:
-    "Adeline Wen, undergraduate research assistant at the UW CAIS Lab and solo founder of arenafi.org. Blockchain and decentralized-AI research, airdrop Sybil detection, and Arena, a ranking of crypto traders across exchanges.",
+    "Adeline Wen: research assistant at the UW CAIS Lab working on airdrop Sybil detection, and independent developer of arenafi.org, a ranking of crypto traders.",
   keywords: [
     "Adeline Wen",
     "blockchain research",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Adeline Wen | Researcher & Builder",
     description:
-      "UW CAIS Lab · solo founder of arenafi.org · blockchain and decentralized-AI research.",
+      "UW CAIS Lab · independent developer of arenafi.org · blockchain and decentralized-AI research.",
     url: "https://adelinewen.com",
     siteName: "adelinewen.com",
     locale: "en_US",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     creator: "@adewen7",
     title: "Adeline Wen | Researcher & Builder",
-    description: "UW CAIS Lab · solo founder of arenafi.org · blockchain & decentralized-AI research.",
+    description: "UW CAIS Lab · independent developer of arenafi.org · blockchain & decentralized-AI research.",
   },
 };
 
@@ -88,7 +88,7 @@ const personLd = {
   url: "https://adelinewen.com",
   jobTitle: "Researcher & Builder",
   description:
-    "Economics undergraduate at the University of Washington, research assistant at the UW CAIS Lab working on airdrop Sybil detection (HasciDB), and solo founder of Arena (arenafi.org).",
+    "Economics undergraduate at the University of Washington, research assistant at the UW CAIS Lab working on airdrop Sybil detection (HasciDB), and independent developer of Arena (arenafi.org).",
   image: "https://adelinewen.com/photos/nbc/05.jpg",
   affiliation: { "@type": "CollegeOrUniversity", name: "University of Washington", url: "https://www.washington.edu/" },
   memberOf: { "@type": "ResearchOrganization", name: "UW CAIS Lab (Collective, AI, and Interactive Systems)", url: "https://sites.uw.edu/weicaics/" },
