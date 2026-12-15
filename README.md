@@ -1,6 +1,6 @@
 # adelinewen.com
 
-The personal site of **Adeline Wen**: Economics at the University of Washington, research on crypto Sybil detection at the UW CAIS Lab, and founder of [Arena](https://arenafi.org).
+The personal site of **Adeline Wen**: Economics at the University of Washington, research on crypto Sybil detection at the UW CAIS Lab, and independent developer of [Arena](https://arenafi.org).
 
 **[adelinewen.com](https://adelinewen.com)** · [中文](https://adelinewen.com/zh) · [CV](https://adelinewen.com/Adeline-Wen-CV.pdf)
 
