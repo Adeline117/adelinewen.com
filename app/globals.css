@@ -24,14 +24,6 @@
   /* near-opaque: at lower alpha, scrolled text collides legibly with nav links */
   --nav-bg: rgba(247, 245, 241, 0.985);
   --bg: var(--p1); /* the paper itself, following its tone (timeline dot ring, inverted-button text) */
-  /* Arena on newsprint: yellowed stock, ink specks, browned edges */
-  --news: #f2ecdf;
-  --news-ink: #17140f;
-  --news-mute: #645e53;
-  --news-line: rgba(50, 40, 20, 0.16);
-  --news-blend: multiply;
-  --news-crease: url("/paper-crumple.webp");
-  --news-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .12' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.1'/%3E%3C/svg%3E");
   /* paper grain: grey noise, strong enough to clear one 8-bit level on screen */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
   --field-bg: rgba(24, 20, 12, 0.04);
@@ -81,12 +73,6 @@ body.dark {
   --shade: rgba(0, 0, 0, 0.16);
   --nav-bg: rgba(20, 18, 14, 0.98);
   --bg: var(--p1);
-  --news: #201d18;
-  --news-ink: #ebe5d8;
-  --news-mute: #9d968a;
-  --news-line: rgba(240, 230, 210, 0.15);
-  --news-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .12' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.022'/%3E%3C/svg%3E");
-  --news-blend: multiply;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
   --field-bg: rgba(252, 248, 240, 0.05);
   --field-bg-focus: rgba(252, 248, 240, 0.09);
@@ -599,30 +585,7 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 /* colophon: the print-credits line at the very foot of the site */
 .colophon { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 20px; z-index: 1; border-top: 1px solid var(--line); padding-top: 13px; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); }
 
-/* ===== Arena: full project section (long-form, scrolls freely) =====
-   Same paper as the rest of the site — differentiation comes from the
-   editorial layout, not a color block. */
-/* Arena printed on newsprint: its own yellowed stock, slipped into the page rather
-   than butted against it. The sheet sits on a ::before whose top and bottom feather
-   into the site paper, and (where scroll timelines exist) it surfaces as the section
-   scrolls in and sinks back as it leaves, so the neighbours hand over to it. */
-.arena-sec {
-  position: relative; z-index: 1; isolation: isolate;
-  --ink: var(--news-ink); --text: var(--news-ink); --mute: var(--news-mute); --line: var(--news-line);
-  color: var(--ink);
-}
-.arena-sec::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  /* a veil of the sheet's own colour over the crease keeps the facets under the type, not across it */
-  background: linear-gradient(color-mix(in srgb, var(--news) 55%, transparent), color-mix(in srgb, var(--news) 55%, transparent)), var(--news-crease) 0 0 / 1600px auto, var(--grain), var(--news-fiber), var(--news);
-  background-blend-mode: normal, var(--news-blend), normal, normal, normal;
-  -webkit-mask-image: linear-gradient(transparent, #000 clamp(96px, 14vh, 160px), #000 calc(100% - clamp(96px, 14vh, 160px)), transparent);
-  mask-image: linear-gradient(transparent, #000 clamp(96px, 14vh, 160px), #000 calc(100% - clamp(96px, 14vh, 160px)), transparent);
-}
-@supports (animation-timeline: view()) {
-  .arena-sec::before { animation: newsSurface linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-}
-@keyframes newsSurface { 0% { opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
+/* Arena: one column on the site's own paper (heading, lead, link) */
 .arena-sec { display: block; padding: clamp(96px, 14vh, 160px) clamp(24px, 5vw, 72px); }
 /* match the other sections' container so headings left-align across the site */
 .arena-wrap { max-width: var(--measure); margin: 0 auto; }

@@ -20,7 +20,7 @@ The personal site of **Adeline Wen**: Economics at the University of Washington,
 
 ## Design
 
-- **Ink on paper.** One near-black ink on warm paper; all hierarchy from scale, spacing and hairlines. Arena sits on its own sheet of newsprint.
+- **Ink on paper.** One near-black ink on warm paper; all hierarchy from scale, spacing and hairlines.
 - **One system.** Every colour, size, radius, duration and easing comes from CSS custom properties in [`app/globals.css`](app/globals.css); components don't introduce their own values.
 - **Motion that means something.** Lines draw themselves in on first view, ongoing roles breathe, and small marks move now and then. Animation runs only while on screen, pauses in background tabs, and is switched off entirely under `prefers-reduced-motion`.
 - **Bilingual by URL.** `/` is English and `/zh` is Chinese, so a shared link opens in the language it was shared in. Language and theme changes use the View Transitions API.
