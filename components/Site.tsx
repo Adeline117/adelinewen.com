@@ -524,14 +524,6 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
       <a href="#main" className="skip">
         {lang === "zh" ? "跳到内容" : "Skip to content"}
       </a>
-      {/* ink-bleed filter: roughens the ∞ mark's vector edges so it reads pen-on-paper */}
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
-        <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-
       <nav>
         {/* the name doubles as "back to top"; on phones, where the section links
             don't fit, it turns into the name of the section being read */}
@@ -595,12 +587,6 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
         {/* cover foot: scroll cue left, CTA right */}
         <div className="cover-foot">
           <div className="hint">
-            {/* the ∞ is drawn once, by hand, as the cover settles; the same mark later
-                traces the page's progress and Arena's signature */}
-            <svg className="cover-mark" viewBox="0 0 84 44" aria-hidden="true" focusable="false">
-              <path d="M42 22 C 35 12 28 8 22 8 A 14 14 0 1 0 22 36 C 28 36 35 32 42 22 C 49 12 56 8 62 8 A 14 14 0 1 1 62 36 C 56 36 49 32 42 22 Z" pathLength={1} />
-              <path className="inf-glint" d="M42 22 C 35 12 28 8 22 8 A 14 14 0 1 0 22 36 C 28 36 35 32 42 22 C 49 12 56 8 62 8 A 14 14 0 1 1 62 36 C 56 36 49 32 42 22 Z" pathLength={1} />
-            </svg>
             {t.heroHint}
           </div>
           <button className="cta" onClick={() => goTo(5)}>{t.heroCta}</button>
@@ -708,15 +694,8 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
           {/* the section lands on the dream — a full-width closing statement, no label */}
           <p className="arena-vision">{t.arena.vision.d}</p>
 
-          {/* product signature: Arena's own ∞ mark, rendered in ink to stay in-system */}
+          {/* product signature: Arena's wordmark and the way out to the product */}
           <div className="arena-sign">
-            <svg className="inf-mark" viewBox="0 0 84 44" aria-hidden="true" focusable="false">
-              <path
-                d="M42 22 C 35 12 28 8 22 8 A 14 14 0 1 0 22 36 C 28 36 35 32 42 22 C 49 12 56 8 62 8 A 14 14 0 1 1 62 36 C 56 36 49 32 42 22 Z"
-                fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"
-              />
-              <path className="inf-glint" d="M42 22 C 35 12 28 8 22 8 A 14 14 0 1 0 22 36 C 28 36 35 32 42 22 C 49 12 56 8 62 8 A 14 14 0 1 1 62 36 C 56 36 49 32 42 22 Z" pathLength={1} />
-            </svg>
             <span className="wm">arena</span>
             <span className="sign-links">
               <a className="more" href={t.arena.more.href} target="_blank" rel="noopener noreferrer">

@@ -15,10 +15,11 @@
   --p0: #f6f3ed;
   --p1: #f3f0ea;
   --p2: #e8e4dc;
-  /* the lamp: a warm pool where the pointer is, and the room's dimness beyond it */
-  --lamp: rgba(255, 243, 214, 0.95);
-  --lamp-half: rgba(255, 243, 214, 0.5);
-  --shade: rgba(70, 54, 30, 0.09);
+  /* the lamp: a faint lift of the paper's own white where the pointer is, and barely
+     any dimness beyond it — felt when it moves, not seen as a spot when it rests */
+  --lamp: rgba(255, 252, 245, 0.5);
+  --lamp-half: rgba(255, 252, 245, 0.24);
+  --shade: rgba(70, 54, 30, 0.03);
   /* frosted nav bar so content scrolls cleanly underneath (esp. on mobile) */
   /* near-opaque: at lower alpha, scrolled text collides legibly with nav links */
   --nav-bg: rgba(247, 245, 241, 0.985);
@@ -43,7 +44,7 @@
   --dur: 0.7s;       /* reveals · weight breathe */
   --dur-fast: 0.25s; /* hover · micro-interactions */
   --stagger: 0.08s;  /* one step of a staggered reveal */
-  --dur-draw: 1.2s;  /* pen strokes and ink-ins: the cover ∞, the map, the pipa strings */
+  --dur-draw: 1.2s;  /* pen strokes and ink-ins: the map, the pipa strings */
   /* corners: one small radius + one pill. Nothing in between. */
   --r: 10px;
   --pill: 100px;
@@ -75,9 +76,9 @@ body.dark {
   --p0: #141210;
   --p1: #110f0d;
   --p2: #0b0a08;
-  --lamp: rgba(255, 228, 190, 0.11);
-  --lamp-half: rgba(255, 228, 190, 0.045);
-  --shade: rgba(0, 0, 0, 0.32);
+  --lamp: rgba(255, 236, 210, 0.06);
+  --lamp-half: rgba(255, 236, 210, 0.028);
+  --shade: rgba(0, 0, 0, 0.16);
   --nav-bg: rgba(20, 18, 14, 0.98);
   --bg: var(--p1);
   --news: #201d18;
@@ -128,35 +129,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 :root[data-paper="stage"] { --p0: #f8efdf; --p1: #f4e9d6; --p2: #e7d7bb; }
 :root[data-paper="research"] body.dark { --p0: #111518; --p1: #0e1215; --p2: #090c0f; }
 :root[data-paper="stage"] body.dark { --p0: #1c160e; --p1: #18120b; --p2: #100c06; }
-/* the lamp: a soft pool of light on the sheet that drifts after the pointer (Lamp.tsx) */
-.lamp { position: fixed; left: 0; top: 0; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, var(--lamp), var(--lamp-half) 5%, transparent 10.5%, var(--shade) 21%); will-change: transform; transition: background var(--dur) var(--ease); }
-/* ink wash: three faint blooms of the page's own ink drifting over the sheet, slowly
-   enough to read as weather, not motion; the scroll nudges them too. One composited
-   layer moved by transform (no repaint per frame); still under reduced motion. */
-body::after {
-  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(closest-side at 28% 34%, color-mix(in srgb, var(--ink) var(--wash), transparent), transparent),
-    radial-gradient(closest-side at 74% 62%, color-mix(in srgb, var(--ink) calc(var(--wash) * 0.8), transparent), transparent),
-    radial-gradient(closest-side at 52% 82%, color-mix(in srgb, var(--ink) calc(var(--wash) * 0.6), transparent), transparent);
-  background-size: 62% 58%, 70% 64%, 54% 50%;
-  background-position: 18% 22%, 82% 58%, 46% 92%;
-  background-repeat: no-repeat;
-  --wash: 8%;
-  animation: inkDrift 90s ease-in-out infinite alternate;
-}
-body.dark::after { --wash: 7%; }
-@keyframes inkDrift {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  33% { transform: translate3d(6vw, -4vh, 0) rotate(4deg) scale(1.06); }
-  66% { transform: translate3d(-5vw, 5vh, 0) rotate(-3deg) scale(0.97); }
-  100% { transform: translate3d(3vw, 7vh, 0) rotate(5deg) scale(1.04); }
-}
-@supports (animation-timeline: scroll()) {
-  body::after { animation: inkDrift 90s ease-in-out infinite alternate, inkScroll linear both; animation-timeline: auto, scroll(root); }
-  @keyframes inkScroll { from { translate: 0 0; } to { translate: -4vw -10vh; } }
-}
-@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+/* the lamp: a wide, soft pool of light on the sheet that glides after the pointer (Lamp.tsx) */
+.lamp { position: fixed; left: 0; top: 0; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, var(--lamp), var(--lamp-half) 8%, transparent 20%, var(--shade) 38%); will-change: transform; transition: background var(--dur) var(--ease); }
 .mono { font-family: var(--font-mono), monospace; }
 
 /* inverted selection — ink paper swap */
@@ -252,16 +226,7 @@ nav .links button.active::after { transform: scaleX(1); }
       var(--cm) right 0 bottom 28px / 18px 1px no-repeat, var(--cm) right 28px bottom 0 / 1px 18px no-repeat;
   }
 }
-/* the cover ∞: one pen stroke, inked through the same bleed filter as Arena's mark */
 .cover-foot .hint { display: inline-flex; align-items: center; gap: 14px; }
-.cover-mark { width: 34px; height: 18px; flex: none; overflow: visible; }
-.cover-mark path { fill: none; stroke: var(--ink); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: penStroke var(--dur-draw) var(--ease) 1.1s forwards; }
-@keyframes penStroke { to { stroke-dashoffset: 0; } }
-/* once drawn, a glint of paper runs round the ∞ for good: the mark that means "without end" */
-.cover-mark .inf-glint, .inf-mark .inf-glint { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.05 0.95; stroke-dashoffset: 0; opacity: 0; animation: glintIn var(--dur) var(--ease) 2.6s forwards, glint 9s linear 2.6s infinite; }
-.arena-sign .inf-mark .inf-glint { stroke: var(--news); stroke-width: 2.6; animation-delay: 0s, 0s; }
-@keyframes glint { to { stroke-dashoffset: -1; } }
-@keyframes glintIn { to { opacity: 0.75; } }
 @keyframes hintFloat { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } } /* starts and ends at rest: no jump */
 .cover-foot .hint, .cover-foot .cta { white-space: nowrap; }
 .cover-foot .cta { font-family: var(--font-mono), monospace; font-size: var(--fs-label); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: var(--pill); padding: 12px 24px; cursor: pointer; transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
@@ -708,9 +673,8 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 /* the section lands on this line: set as a statement, one step above the body scale */
 .arena-vision { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); padding-right: max(0px, calc(100% - 34ch)); font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-2xl); font-weight: 330; line-height: 1.22; letter-spacing: -0.015em; color: var(--ink); }
 .arena-vision em { font-style: italic; color: var(--ink); }
-/* product signature lockup at the section exit — Arena's ∞ mark + wordmark, in ink */
+/* product signature at the section exit — Arena's wordmark, in ink */
 .arena-sign { display: flex; align-items: center; gap: 14px; margin-top: 48px; flex-wrap: wrap; }
-.arena-sign .inf-mark { width: 40px; height: 21px; color: var(--ink); flex: none; filter: url(#ink); }
 .arena-sign .wm { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); line-height: 1; }
 .arena-sign .sign-links { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-left: 8px; }
 .arena-sign .more { margin: 0; }
