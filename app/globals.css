@@ -55,6 +55,8 @@
   /* one content measure and one gutter, shared by nav, cover and every section,
      so the page has a single left and right edge from top to bottom */
   --measure: 1180px;
+  /* the air above and below every section, on the 24px step of the body line */
+  --sec-pad: clamp(72px, 10vh, 120px);
   --gutter: max(clamp(24px, 5vw, 72px), calc((100% - var(--measure)) / 2));
 }
 @media (min-width: 1600px) { :root { --measure: 1320px; } }
@@ -220,7 +222,7 @@ nav .links button.active::after { transform: scaleX(1); }
 
 /* content-height chapters: no forced 100vh (that only existed for one-
    gesture-one-screen paging, and padded short sections into empty screens) */
-.sec { display: flex; align-items: flex-start; padding: clamp(96px, 14vh, 160px) clamp(24px, 5vw, 72px); position: relative; z-index: 2; }
+.sec { display: flex; align-items: flex-start; padding: var(--sec-pad) clamp(24px, 5vw, 72px); position: relative; z-index: 2; }
 .sec .inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(30px, 5vw, 80px); align-items: start; width: 100%; max-width: var(--measure); margin: 0 auto; position: relative; z-index: 1; }
 /* zig-zag spreads: reversed sections read right-to-left */
 /* crisp fade + rise reveal (no blur — Swiss wants sharp edges);
@@ -586,7 +588,7 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 .colophon { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 20px; z-index: 1; border-top: 1px solid var(--line); padding-top: 13px; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); }
 
 /* Arena: one column on the site's own paper (heading, lead, link) */
-.arena-sec { display: block; padding: clamp(96px, 14vh, 160px) clamp(24px, 5vw, 72px); }
+.arena-sec { display: block; }
 /* match the other sections' container so headings left-align across the site */
 .arena-wrap { max-width: var(--measure); margin: 0 auto; }
 .arena-wrap > .lead { max-width: 34em; margin-top: 24px; }
@@ -604,7 +606,7 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
    while the longer right column scrolls past it */
 @media (min-width: 821px) {
   .sec:not(.arena-sec):not(.honors-sec) .inner > .left { position: sticky; top: 112px; }
-  .sec.honors-sec, .sec#contact { padding-bottom: clamp(120px, 16vh, 180px); }
+  .sec.honors-sec, .sec#contact { padding-bottom: calc(var(--sec-pad) + 24px); }
 }
 
 /* ===== Responsive / device adaptation ===== */
@@ -614,7 +616,6 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
      colophon a second row-item beside .inner — stack them instead */
   :root { --gutter: clamp(20px, 6vw, 40px); }
   .sec { display: block; padding: 64px var(--gutter); }
-  .arena-sec { padding: 64px var(--gutter); }
   /* cover collapses gracefully: keep the offset stack, full-width standfirst */
   .hero { height: auto; min-height: 100svh; padding: 74px var(--gutter) 26px; }
   .l2w { margin-right: 4vw; }
