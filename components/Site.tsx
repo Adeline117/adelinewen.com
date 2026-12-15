@@ -53,7 +53,7 @@ const COPY: Record<
   }
 > = {
   en: {
-    nav: ["About", "Honors", "Research", "Arena", "Earlier", "Contact"],
+    nav: ["About", "Research", "Arena", "Honors", "Earlier", "Contact"],
     colophon: "© 2026 Adeline Wen",
     heroSub: (
       <>
@@ -80,7 +80,7 @@ const COPY: Record<
       ],
     },
     honors: {
-      label: "02 · Talks & Honors",
+      label: "04 · Talks & Honors",
       title: (
         <>
           Talks &amp; <em>honors</em>.
@@ -96,7 +96,7 @@ const COPY: Record<
       ],
     },
     research: {
-      label: "03 · Research",
+      label: "02 · Research",
       title: (
         <>
           Papers &amp; <em>research</em>.
@@ -114,7 +114,7 @@ const COPY: Record<
       ],
     },
     arena: {
-      label: "04 · Arena",
+      label: "03 · Arena",
       title: (
         <>
           Crypto’s <em>world ranking</em>.
@@ -172,7 +172,7 @@ const COPY: Record<
     },
   },
   zh: {
-    nav: ["关于", "荣誉", "研究", "Arena", "更早", "联系"],
+    nav: ["关于", "研究", "Arena", "荣誉", "更早", "联系"],
     colophon: "© 2026 Adeline Wen",
     heroSub: (
       <>
@@ -199,7 +199,7 @@ const COPY: Record<
       ],
     },
     honors: {
-      label: "02 · 演讲与荣誉",
+      label: "04 · 演讲与荣誉",
       title: (
         <>
           演讲与<em>荣誉</em>
@@ -215,7 +215,7 @@ const COPY: Record<
       ],
     },
     research: {
-      label: "03 · 研究",
+      label: "02 · 研究",
       title: (
         <>
           论文与<em>研究</em>
@@ -233,7 +233,7 @@ const COPY: Record<
       ],
     },
     arena: {
-      label: "04 · Arena",
+      label: "03 · Arena",
       title: (
         <>
           加密交易的<em>世界排名</em>
@@ -382,7 +382,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
 
   // the paper tone follows the chapter being read (see :root[data-paper] in globals.css)
   useEffect(() => {
-    document.documentElement.dataset.paper = active >= 0 ? ["about", "honors", "research", "arena", "stage", "contact"][active] : "cover";
+    document.documentElement.dataset.paper = active >= 0 ? ["about", "research", "arena", "honors", "stage", "contact"][active] : "cover";
   }, [active]);
 
   // Language lives in the URL (/ = English, /zh = 中文), so a shared link
@@ -444,7 +444,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
   };
 
   const t = COPY[lang];
-  const ids = ["about", "honors", "research", "arena", "stage", "contact"];
+  const ids = ["about", "research", "arena", "honors", "stage", "contact"];
 
   const renderSection = (i: number, sec: Section, right: ReactNode, leftExtra: ReactNode = null, leftTail: ReactNode = null) => (
     <section className="sec" id={ids[i]} data-i={i} ref={(el) => {
@@ -561,30 +561,8 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         <OffClock lang={lang} />,
       )}
 
-      {/* 02, Talks & Honors — full width, one photo reel per event */}
-      <section className="sec honors-sec" id="honors" data-i={1} ref={(el) => {
-        secRefs.current[1] = el;
-      }}>
-        <div className="honors-inner">
-          <div className="label">{t.honors.label}</div>
-          <h2>{t.honors.title}</h2>
-          <ul className="honors honors-wrap">
-            {t.honors.items.map((h) => (
-              <li key={h.t}>
-                <div className="hrow">
-                  <h3 className="hn">{linked(h.t, h.href)}</h3>
-                  <span className="hm">{h.m}</span>
-                  <p className="hd">{h.d}</p>
-                </div>
-                {h.gallery && <PhotoStrip shots={h.gallery} label={h.t} lang={lang} />}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {renderSection(
-        2,
+        1,
         t.research,
         <>
           <ul className="tl">
@@ -612,9 +590,9 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         </>,
       )}
 
-      {/* 04, Arena: what it is, and the way to it */}
-      <section className="sec arena-sec" id="arena" data-i={3} ref={(el) => {
-        secRefs.current[3] = el;
+      {/* 03, Arena: what it is, and the way to it */}
+      <section className="sec arena-sec" id="arena" data-i={2} ref={(el) => {
+        secRefs.current[2] = el;
       }}>
         <div className="arena-wrap">
           <div className="label">{t.arena.label}</div>
@@ -627,7 +605,28 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         </div>
       </section>
 
-      {/* 05, Contact (with working form) */}
+      {/* 04, Talks & Honors — full width, one photo reel per event */}
+      <section className="sec honors-sec" id="honors" data-i={3} ref={(el) => {
+        secRefs.current[3] = el;
+      }}>
+        <div className="honors-inner">
+          <div className="label">{t.honors.label}</div>
+          <h2>{t.honors.title}</h2>
+          <ul className="honors honors-wrap">
+            {t.honors.items.map((h) => (
+              <li key={h.t}>
+                <div className="hrow">
+                  <h3 className="hn">{linked(h.t, h.href)}</h3>
+                  <span className="hm">{h.m}</span>
+                  <p className="hd">{h.d}</p>
+                </div>
+                {h.gallery && <PhotoStrip shots={h.gallery} label={h.t} lang={lang} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* 05, Earlier — childhood stage and screen work, the roots of the talks above */}
       <section className="sec stage-sec" id="stage" data-i={4} ref={(el) => {
         secRefs.current[4] = el;
