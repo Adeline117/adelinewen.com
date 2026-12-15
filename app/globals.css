@@ -591,7 +591,7 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 .arena-sec { display: block; }
 /* match the other sections' container so headings left-align across the site */
 .arena-wrap { max-width: var(--measure); margin: 0 auto; }
-.arena-wrap > .lead { max-width: 34em; margin-top: 24px; }
+.arena-wrap > .lead { max-width: 34em; }
 
 /* a paper's BibTeX, folded under its entry */
 .cite { margin-top: 12px; }
