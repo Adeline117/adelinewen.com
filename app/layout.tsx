@@ -99,6 +99,10 @@ const personLd = {
     "https://github.com/Adeline117",
     "https://www.linkedin.com/in/adeline1107",
     "https://x.com/adewen7",
+    "https://scholar.google.com/citations?user=X6EbkcYAAAAJ",
+    "https://orcid.org/0009-0004-9390-1381",
+    "https://dblp.org/pid/451/6170",
+    "https://www.semanticscholar.org/author/2589185655",
     "https://arenafi.org",
   ],
 };
