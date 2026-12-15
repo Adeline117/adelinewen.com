@@ -582,7 +582,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
             {lang === "zh" ? "学术主页" : "Profiles"}
             {PROFILES.map((x) => (
               <span key={x.name}>
-                {" · "}
+                <span className="sep" aria-hidden="true">{" · "}</span>
                 <a className="tlink" href={x.href} target="_blank" rel="noopener noreferrer">
                   {x.name}
                 </a>
