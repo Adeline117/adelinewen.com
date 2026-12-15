@@ -46,7 +46,7 @@ const COPY: Record<
     colophon: string;
     about: Section & { resume: TL[] };
     honors: { label: string; title: ReactNode; items: Honor[] };
-    research: Section & { tl: TL[] };
+    research: Section & { finding: string; tl: TL[] };
     arena: Section;
     stage: { label: string; title: ReactNode; lead: string; credits: { role: string; work: ReactNode }[] };
     contact: { label: string; title: ReactNode; lead: string; links: CLink[]; form: Form };
@@ -107,6 +107,8 @@ const COPY: Record<
           At the <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">UW CAIS Lab</a> (Collective, AI, and Interactive Systems) with <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Prof. Wei Cai</a>, I work on blockchain and decentralized AI. My main project is airdrop Sybil detection: catching one person who fakes thousands of wallets to farm token giveaways. I also co-author work on interpretable on⁠-⁠chain governance.
         </>
       ),
+      finding:
+        "Across the airdrops in HasciDB, Sybil wallets took 87.4% of the tokens in the most exposed one and 8.5% in the most resistant. The difference comes from how each project wrote its distribution rules.",
       more: { text: "Explore HasciDB ↗", href: "https://hascidb.org" },
       tl: [
         { y: "Presented · Nanyang Blockchain Conference 2026", h: "HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters", d: "First author. The largest open-source cross-project airdrop Sybil-detection database (hascidb.org, 2.5M+ wallets). With Wei Cai et al.", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc },
@@ -226,6 +228,7 @@ const COPY: Record<
           我在<a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">华盛顿大学 CAIS 实验室</a>（Collective, AI, and Interactive Systems）跟随 <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Wei Cai 教授</a>做区块链和去中心化 AI 研究。主要方向是空投 Sybil 检测，也就是找出一个人伪造成千上万个钱包来套取代币空投；另外参与可解释的链上治理研究。
         </>
       ),
+      finding: "在 HasciDB 收录的空投里，最容易被攻破的一个被 Sybil 钱包拿走了 87.4% 的代币，最稳的只有 8.5%，差别来自各项目的分发规则。",
       more: { text: "查看 HasciDB ↗", href: "https://hascidb.org" },
       tl: [
         { y: "已报告 · 南洋区块链大会 2026", h: "HasciDB：识别加密 Sybil 空投猎人的数据库", d: "第一作者。最大的开源跨项目空投 Sybil 检测数据库（hascidb.org，250 万+ 钱包）。与 Wei Cai 教授等合作。", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc },
@@ -588,6 +591,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
           </p>
           <SybilMap lang={lang} />
         </>,
+        <p className="lead finding">{t.research.finding}</p>,
       )}
 
       {/* 03, Arena: what it is, and the way to it */}
