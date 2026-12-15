@@ -108,7 +108,7 @@ const COPY: Record<
         </>
       ),
       finding:
-        "In the worst airdrop we checked, 92.8% of the tokens went to Sybil wallets. In the best, 8.9%.",
+        "In the worst airdrop we checked, 92.8% of the tokens went to flagged wallets. In the best, 8.9%.",
       more: { text: "Explore HasciDB ↗", href: "https://hascidb.org" },
       tl: [
         { y: "Presented · Nanyang Blockchain Conference 2026", h: "HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters", d: "First author. The largest open-source cross-project airdrop Sybil-detection database (hascidb.org, 2.5M+ wallets). With Wei Cai et al.", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc },
@@ -228,7 +228,7 @@ const COPY: Record<
           我在<a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">华盛顿大学 CAIS 实验室</a>（Collective, AI, and Interactive Systems）跟随 <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Wei Cai 教授</a>做区块链和去中心化 AI 研究。主要方向是空投 Sybil 检测，也就是找出一个人伪造成千上万个钱包来套取代币空投；另外参与可解释的链上治理研究。
         </>
       ),
-      finding: "我们查过的空投里，最严重的一个有 92.8% 的代币进了 Sybil 钱包，最轻的是 8.9%。",
+      finding: "我们查过的空投里，最严重的一个有 92.8% 的代币进了被标记的钱包，最轻的是 8.9%。",
       more: { text: "查看 HasciDB ↗", href: "https://hascidb.org" },
       tl: [
         { y: "已报告 · 南洋区块链大会 2026", h: "HasciDB：识别加密 Sybil 空投猎人的数据库", d: "第一作者。最大的开源跨项目空投 Sybil 检测数据库（hascidb.org，250 万+ 钱包）。与 Wei Cai 教授等合作。", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc },
