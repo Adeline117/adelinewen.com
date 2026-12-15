@@ -151,7 +151,7 @@ h1, h2, .tl li .h { text-wrap: balance; }
 /* CJK display micro-typography: let trailing 。／，hang past the edge (Safari),
    and use proportional widths so full-width punctuation stops carrying a full em */
 h1, h2 { hanging-punctuation: allow-end; font-variant-east-asian: proportional-width; }
-.hero .sub, .sec .lead, .tl li .dsc, .honors .hd, .cr-work, .smap figcaption, .board figcaption { text-wrap: pretty; }
+.hero .sub, .sec .lead, .tl li .dsc, .honors .hd, .cr-work, .smap figcaption { text-wrap: pretty; }
 
 /* skip-to-content for keyboard users */
 .skip { position: fixed; top: -60px; left: 16px; z-index: 20; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r); font-family: var(--font-mono), monospace; font-size: var(--fs-label); text-decoration: none; transition: top var(--dur-fast) var(--ease); }
@@ -625,19 +625,6 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 /* match the other sections' container so headings left-align across the site */
 .arena-wrap { max-width: var(--measure); margin: 0 auto; }
 .arena-wrap > .lead { max-width: 34em; margin-top: 24px; }
-/* Arena's leaderboard, typeset: hairline rows on the site's grid, no product colour */
-.board { margin: 48px 0 0; }
-.board-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 5rem 7rem 6.5rem 6rem; gap: 0 clamp(12px, 2vw, 28px); align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.board-head { padding: 0 0 12px; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
-.board-row .c0 { font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); color: var(--mute); }
-.board-row .c1 { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.b-name { font-size: var(--fs-md); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.b-src { font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.board-row .c2, .board-row .c3, .board-row .c4, .board-row .c5 { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
-.board-row:not(.board-head) .c2 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 330; letter-spacing: -0.01em; color: var(--ink); }
-.board-row:not(.board-head) .c3 { font-size: var(--fs-md); color: var(--ink); }
-.board-row:not(.board-head) .c4, .board-row:not(.board-head) .c5 { font-size: var(--fs-body); color: var(--text); }
-.board figcaption { margin-top: 14px; font-size: var(--fs-sm); line-height: 1.6; color: var(--mute); max-width: 760px; }
 
 /* a paper's BibTeX, folded under its entry */
 .cite { margin-top: 12px; }
@@ -690,12 +677,6 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 @media (max-width: 600px) {
   /* 11px mono caps read too small on a phone held at arm's length */
   :root { --fs-cap: 12px; }
-  /* leaderboard: rank, trader, score, return — PnL and drawdown stay on the live board */
-  .board-row { grid-template-columns: 1.75rem minmax(0, 1fr) 2.75rem 5rem; gap: 0 10px; }
-  .b-name { font-size: var(--fs-body); }
-  .board-row:not(.board-head) .c2 { font-size: 22px; }
-  .board-row:not(.board-head) .c3 { font-size: var(--fs-body); }
-  .board-row .c4, .board-row .c5 { display: none; }
   /* five section links can't fit legibly beside the toggles on a phone —
      free scroll makes them non-essential, so the bar keeps name + controls */
   nav .links { display: none; }
