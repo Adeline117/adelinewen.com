@@ -6,7 +6,7 @@ export const alt = "Adeline Wen — Researcher & Builder";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Warm-paper editorial card in the site's own type: Fraunces, ink, one ∞.
+// Warm-paper editorial card in the site's own type: Fraunces and ink, nothing else.
 export default async function OpengraphImage() {
   const fraunces = await readFile(join(process.cwd(), "app/og-assets/fraunces-340.ttf"));
   return new ImageResponse(
@@ -30,16 +30,6 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <svg width="184" height="96" viewBox="0 0 84 44" style={{ marginBottom: 30 }}>
-            <path
-              d="M42 22 C 35 12 28 8 22 8 A 14 14 0 1 0 22 36 C 28 36 35 32 42 22 C 49 12 56 8 62 8 A 14 14 0 1 1 62 36 C 56 36 49 32 42 22 Z"
-              fill="none"
-              stroke="#15130f"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
           <div style={{ fontSize: 112, fontWeight: 300, letterSpacing: -3, lineHeight: 1 }}>
             Adeline Wen
           </div>
