@@ -151,7 +151,7 @@ h1, h2, .tl li .h { text-wrap: balance; }
 /* CJK display micro-typography: let trailing 。／，hang past the edge (Safari),
    and use proportional widths so full-width punctuation stops carrying a full em */
 h1, h2 { hanging-punctuation: allow-end; font-variant-east-asian: proportional-width; }
-.hero .sub, .sec .lead, .tl li .dsc, .honors .hd, .aroad p, .arena-vision, .cr-work, .smap figcaption, .board figcaption { text-wrap: pretty; }
+.hero .sub, .sec .lead, .tl li .dsc, .honors .hd, .cr-work, .smap figcaption, .board figcaption { text-wrap: pretty; }
 
 /* skip-to-content for keyboard users */
 .skip { position: fixed; top: -60px; left: 16px; z-index: 20; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r); font-family: var(--font-mono), monospace; font-size: var(--fs-label); text-decoration: none; transition: top var(--dur-fast) var(--ease); }
@@ -274,12 +274,12 @@ nav .links button.active::after { transform: scaleX(1); }
 .sec h2 em { font-style: italic; }
 /* CJK has no italic convention — synthetic obliques distort hanzi. In the ZH
    locale the accent word carries weight instead of slant. (Cover stays Latin.) */
-:lang(zh) .sec h2 em, :lang(zh) .arena-vision em { font-style: normal; font-weight: 500; }
+:lang(zh) .sec h2 em { font-style: normal; font-weight: 500; }
 /* hanzi set tight: Latin display tracking crushes them, wide caps tracking spaces them into "关 于" */
 :lang(zh) .sec h2 { letter-spacing: 0; line-height: 1.12; }
 /* no lone character on a paragraph's last line, and no line opening on closing punctuation */
-:lang(zh) .sec .lead, :lang(zh) .tl li .dsc, :lang(zh) .honors .hd, :lang(zh) .aroad p, :lang(zh) .arena-vision, :lang(zh) .cr-work { line-break: strict; }
-:lang(zh) .label, :lang(zh) .cform label, :lang(zh) .ablock h3, :lang(zh) .cover-foot .hint, :lang(zh) .strip-cap { letter-spacing: 0.08em; }
+:lang(zh) .sec .lead, :lang(zh) .tl li .dsc, :lang(zh) .honors .hd, :lang(zh) .cr-work { line-break: strict; }
+:lang(zh) .label, :lang(zh) .cform label, :lang(zh) .cover-foot .hint, :lang(zh) .strip-cap { letter-spacing: 0.08em; }
 /* break Chinese only at spaces and marked phrase boundaries (zero-width spaces in the copy), never inside a word like 支持 */
 :lang(zh) .hero .sub, :lang(zh) .tl .h { word-break: keep-all; overflow-wrap: anywhere; }
 .sec .lead { margin-top: 32px; max-width: 32em; font-size: clamp(16px, 1.5vw, 17px); line-height: 1.72; color: var(--text); }
@@ -293,14 +293,6 @@ nav .links button.active::after { transform: scaleX(1); }
 /* a section's own page sits beside its outside link */
 .sec .left .more + .more { margin-left: 28px; }
 
-.rows { list-style: none; }
-.rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); transition: background-color var(--dur-fast) var(--ease); }
-.rows li:last-child { border-bottom: 1px solid var(--line); }
-.rinfo { display: flex; flex-direction: column; gap: 5px; }
-.rows .n { font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-lg); font-weight: 330; letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
-.rows .rd { font-size: var(--fs-body); line-height: 1.5; color: var(--text); max-width: 34ch; }
-.rows .rm { font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); color: var(--mute); text-transform: uppercase; white-space: nowrap; }
-.rows li > :first-child { transition: transform var(--dur-fast) var(--ease); }
 
 .tl { list-style: none; }
 .tl li { padding: 20px 0 20px 24px; border-left: 1px solid var(--line); position: relative; margin-left: 4px; }
@@ -646,41 +638,6 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 .board-row:not(.board-head) .c3 { font-size: var(--fs-md); color: var(--ink); }
 .board-row:not(.board-head) .c4, .board-row:not(.board-head) .c5 { font-size: var(--fs-body); color: var(--text); }
 .board figcaption { margin-top: 14px; font-size: var(--fs-sm); line-height: 1.6; color: var(--mute); max-width: 760px; }
-.arena-stats { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin: 40px 0 8px; }
-.arena-stats li { border-top: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 5px; padding: 20px 0 0; }
-.arena-stats li:hover { padding-left: 0; }
-.arena-stats li:hover .n { font-style: normal; }
-/* the section's evidence: the loudest numbers on the site */
-.arena-stats .n { display: block; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.02em; margin-bottom: 10px; }
-/* all stat cells open (top rule only) — the inherited last-child bottom rule closed
-   just one cell of the grid, an asymmetric stray */
-.arena-stats li:last-child { border-bottom: 0; }
-.arena-stats .rm { white-space: normal; }
-/* two-column editorial blocks: mono label left, content right (matches the site) */
-.ablock { display: grid; grid-template-columns: calc((100% - 2 * 28px) / 3) 1fr; gap: 0 28px; align-items: start; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
-.ablock h3 { font-family: var(--font-mono), monospace; font-size: var(--fs-label); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); padding-top: 3px; }
-.ablock p { font-size: var(--fs-body); line-height: 1.65; color: var(--text); max-width: 560px; }
-.abody > *:first-child { margin-top: 0; }
-.abody p + ul { margin-top: 16px; }
-.aroad { list-style: none; margin-top: 0; }
-.aroad li { display: grid; grid-template-columns: 150px 86px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
-/* the block above already draws the opening rule */
-.aroad li:first-child { border-top: 0; padding-top: 0; }
-.aroad .rp { font-family: var(--font-fraunces), var(--font-cjk), serif; font-weight: 330; font-size: var(--fs-md); color: var(--ink); }
-.aroad .rw { font-family: var(--font-mono), monospace; font-size: var(--fs-cap); text-transform: uppercase; letter-spacing: var(--track-meta); color: var(--mute); }
-/* the phase under way: a dot that breathes beside "now" */
-.aroad li.now .rw::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--ink); vertical-align: 0.1em; animation: breatheDot 4.8s ease-in-out infinite alternate; }
-@keyframes breatheDot { to { opacity: 0.25; } }
-.aroad .rwhat { font-size: var(--fs-body); line-height: 1.55; color: var(--text); }
-/* the dream — the section's landing: full-width, no label, builds to an ink italic payoff */
-/* the section lands on this line: set as a statement, one step above the body scale */
-.arena-vision { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); padding-right: max(0px, calc(100% - 34ch)); font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-2xl); font-weight: 330; line-height: 1.22; letter-spacing: -0.015em; color: var(--ink); }
-.arena-vision em { font-style: italic; color: var(--ink); }
-/* product signature at the section exit — Arena's wordmark, in ink */
-.arena-sign { display: flex; align-items: center; gap: 14px; margin-top: 48px; flex-wrap: wrap; }
-.arena-sign .wm { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); line-height: 1; }
-.arena-sign .sign-links { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-left: 8px; }
-.arena-sign .more { margin: 0; }
 
 /* a paper's BibTeX, folded under its entry */
 .cite { margin-top: 12px; }
@@ -706,15 +663,10 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
   :root { --gutter: clamp(20px, 6vw, 40px); }
   .sec { display: block; padding: 64px var(--gutter); }
   .arena-sec { padding: 64px var(--gutter); }
-  .arena-stats { grid-template-columns: repeat(3, 1fr); }
   /* cover collapses gracefully: keep the offset stack, full-width standfirst */
   .hero { height: auto; min-height: 100svh; padding: 74px var(--gutter) 26px; }
   .l2w { margin-right: 4vw; }
   .hero .sub { align-self: stretch; max-width: 100%; margin-right: 0; }
-  .ablock { grid-template-columns: 1fr; gap: 12px; padding-top: 24px; margin-top: 24px; }
-  .arena-vision { margin-top: 24px; padding-top: 24px; }
-  .aroad li { grid-template-columns: 1fr; gap: 4px; }
-  .aroad .rw { margin-top: 2px; }
   .sec .inner { grid-template-columns: 1fr; gap: 32px; }
   /* show content immediately on mobile — the opacity scroll-reveal could
      leave sections invisible (and transitions janked touch scrolling) */
@@ -744,11 +696,6 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
   .board-row:not(.board-head) .c2 { font-size: 22px; }
   .board-row:not(.board-head) .c3 { font-size: var(--fs-body); }
   .board-row .c4, .board-row .c5 { display: none; }
-  /* one stat per row, number and label on a shared baseline */
-  .arena-stats { grid-template-columns: 1fr; margin-bottom: 0; }
-  .arena-stats li { padding: 16px 0; }
-  .arena-stats .rinfo { display: grid; grid-template-columns: 9rem 1fr; align-items: baseline; gap: 12px; }
-  .arena-stats .n { font-size: 32px; margin-bottom: 0; }
   /* five section links can't fit legibly beside the toggles on a phone —
      free scroll makes them non-essential, so the bar keeps name + controls */
   nav .links { display: none; }
@@ -760,7 +707,6 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 @media (max-width: 480px) {
   nav .navright { gap: 8px; }
   .clinks a { font-size: 22px; }
-  .rows:not(.arena-stats) .n { font-size: 20px; }
 }
 @media (max-width: 360px) {
   .cover-foot { gap: 8px; }
@@ -788,7 +734,7 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
   .ilink:hover, .tlink:hover { background-size: 100% 1px; }
   .ilink:hover::after { color: var(--ink); }
   .cform button:hover:not(:disabled) { transform: translateY(-2px); }
-  .rows li:hover > :first-child, .clinks a:hover .lbl { transform: translateX(16px); }
+  .clinks a:hover .lbl { transform: translateX(16px); }
   .clinks a:hover .ar { color: var(--ink); transform: translate(3px, -3px); }
 }
 .cover-foot .cta:active, .cform button:active:not(:disabled), .toggle:active { transform: scale(0.97); }

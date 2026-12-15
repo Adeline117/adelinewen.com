@@ -15,8 +15,6 @@ import { useTheme } from "./useTheme";
 
 type Lang = "en" | "zh";
 type Section = { label: string; title: ReactNode; lead: ReactNode; more: { text: string; href: string } };
-type Row = { n: string; d: string; m: string };
-type Road = { phase: string; when: string; what: string };
 type TL = { y: string; h: string; d: string; href?: string; bib?: string };
 // gallery: the event's photographs, shown as a scrolling reel under the row.
 type Honor = { t: string; d: string; m: string; href?: string; gallery?: Shot[] };
@@ -51,11 +49,7 @@ const COPY: Record<
     about: Section & { resume: TL[] };
     honors: { label: string; title: ReactNode; items: Honor[] };
     research: Section & { tl: TL[] };
-    arena: Section & {
-      stats: Row[];
-      roadmap: { h: string; steps: Road[] };
-      vision: { d: ReactNode };
-    };
+    arena: Section;
     stage: { label: string; title: ReactNode; lead: string; credits: { role: string; work: ReactNode }[] };
     contact: { label: string; title: ReactNode; lead: string; links: CLink[]; form: Form };
   }
@@ -134,26 +128,6 @@ const COPY: Record<
         </>
       ),
       more: { text: "Visit arenafi.org ↗", href: "https://arenafi.org" },
-      stats: [
-        { n: "68,000+", d: "traders ranked", m: "" },
-        { n: "44+", d: "exchanges · CEX + DEX", m: "" },
-        { n: "0–100", d: "one Arena Score, open methodology", m: "" },
-      ],
-      roadmap: {
-        h: "Roadmap",
-        steps: [
-          { phase: "V1 · Discover", when: "now", what: "Live leaderboard, trader claiming & verification, community cold start." },
-          { phase: "V2 · Prove", when: "6–18 mo", what: "A stable in-app currency, head-to-head battles, spectator betting, the first 12-week season." },
-          { phase: "V3 · Follow", when: "18–36 mo", what: "Copy-trading vaults, advanced bet types, institutional data API." },
-        ],
-      },
-      vision: {
-        d: (
-          <>
-            Traders compete hard, but trading has no world ranking, no official matches and no star traders the public can follow. Arena builds them in that order: <em>find the best traders, let them prove it in public, then let anyone follow them.</em>
-          </>
-        ),
-      },
     },
     stage: {
       label: "05 · Earlier",
@@ -273,26 +247,6 @@ const COPY: Record<
         </>
       ),
       more: { text: "访问 arenafi.org ↗", href: "https://arenafi.org" },
-      stats: [
-        { n: "68,000+", d: "交易者排名", m: "" },
-        { n: "44+", d: "交易所 · CEX + DEX", m: "" },
-        { n: "0–100", d: "一个 Arena 评分，方法公开", m: "" },
-      ],
-      roadmap: {
-        h: "路线图",
-        steps: [
-          { phase: "V1 · 发现", when: "现在", what: "排行榜上线、交易者认领与验证、社区冷启动。" },
-          { phase: "V2 · 证明", when: "6–18 个月", what: "稳定的站内货币、1v1 对战、观众下注、第一个 12 周赛季。" },
-          { phase: "V3 · 跟随", when: "18–36 个月", what: "跟单金库、进阶下注、机构数据 API。" },
-        ],
-      },
-      vision: {
-        d: (
-          <>
-            交易者之间竞争很激烈，但交易没有世界排名，没有正式比赛，也没有大众能追随的明星交易者。Arena 按这个顺序来做：<em>先找出最强的人，再让他们公开比，最后让任何人都能跟。</em>
-          </>
-        ),
-      },
     },
     stage: {
       label: "05 · 更早",
@@ -660,7 +614,7 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
         </>,
       )}
 
-      {/* 04, Arena (full project page) */}
+      {/* 04, Arena: the product shown by its own leaderboard */}
       <section className="sec arena-sec" id="arena" data-i={3} ref={(el) => {
         secRefs.current[3] = el;
       }}>
@@ -672,43 +626,9 @@ export default function Site({ routeLang, board }: { routeLang?: Lang; board: Bo
           {/* the product itself, typeset from arenafi.org's public leaderboard */}
           <Leaderboard board={board} lang={lang} />
 
-          <ul className="rows arena-stats">
-            {t.arena.stats.map((r) => (
-              <li key={r.d}>
-                <div className="rinfo">
-                  <span className="n">{r.n}</span>
-                  <span className="rd">{r.d}</span>
-                </div>
-                {r.m && <span className="rm">{r.m}</span>}
-              </li>
-            ))}
-          </ul>
-
-          <div className="ablock">
-            <h3>{t.arena.roadmap.h}</h3>
-            <ul className="aroad abody">
-              {t.arena.roadmap.steps.map((s) => (
-                <li key={s.phase} className={s.when === "now" || s.when === "现在" ? "now" : undefined}>
-                  <div className="rp">{s.phase}</div>
-                  <div className="rw">{s.when}</div>
-                  <div className="rwhat">{s.what}</div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* the section lands on the dream — a full-width closing statement, no label */}
-          <p className="arena-vision">{t.arena.vision.d}</p>
-
-          {/* product signature: Arena's wordmark and the way out to the product */}
-          <div className="arena-sign">
-            <span className="wm">arena</span>
-            <span className="sign-links">
-              <a className="more" href={t.arena.more.href} target="_blank" rel="noopener noreferrer">
-                {t.arena.more.text}
-              </a>
-            </span>
-          </div>
+          <a className="more" href={t.arena.more.href} target="_blank" rel="noopener noreferrer">
+            {t.arena.more.text}
+          </a>
         </div>
       </section>
 
