@@ -100,7 +100,7 @@ const COPY: Record<
         "I’m Adeline (she/her), an Economics undergrad at the University of Washington. I study how crypto markets and decentralized systems behave in practice, mostly by building the tools I need to measure them.",
       more: { text: "Connect on LinkedIn ↗", href: "https://www.linkedin.com/in/adeline1107" },
       resume: [
-        { y: "Feb 2026 – Present", h: "Undergraduate Research Assistant · UW CAIS Lab", d: "Research under Prof. Wei Cai. Built hascidb.org and published several papers on blockchain and decentralized AI.", href: "https://sites.uw.edu/weicaics/members/" },
+        { y: "Feb 2026 – Present", h: "Undergraduate Research Assistant · UW CAIS Lab", d: "Research under Prof. Wei Cai. Built hascidb.org and published multiple papers on blockchain and decentralized AI.", href: "https://sites.uw.edu/weicaics/members/" },
         { y: "Dec 2025 – Present", h: "Independent Developer · Arena", d: "Solo-built arenafi.org.", href: "https://arenafi.org" },
         { y: "Apr – Aug 2026", h: "Analyst Intern\u00a0· Stably", d: "Research & growth at a stablecoin infrastructure company.", href: "https://www.stably.io/" },
         { y: "2025 – 2029", h: "Bachelor of Economics · University of Washington", d: "Informatics minor · Dean’s List.", href: "https://www.washington.edu/" },
