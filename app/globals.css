@@ -422,6 +422,11 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 .stage-sec { flex-direction: column; }
 .stage-sec > .inner, .stage-reel { width: 100%; }
 .stage-reel { max-width: var(--measure); margin: clamp(32px, 4.5vh, 48px) auto 0; }
+/* one grade for the childhood photos: stage reds and TV blues pulled toward the paper.
+   Full colour under the pointer, and in the lightbox (not a plate) */
+.stage-sec .plate img { filter: saturate(0.7) sepia(0.08) contrast(0.96); transition: filter 0.6s var(--ease); }
+body.dark .stage-sec .plate img { filter: saturate(0.62) sepia(0.08) brightness(0.82); }
+@media (hover: hover) { .stage-sec .plate:hover img { filter: none; } body.dark .stage-sec .plate:hover img { filter: brightness(0.85) saturate(0.9); } }
 /* the wall: four full-bleed rows drifting at different speeds, neighbours in
    opposite directions, edges dissolving into the paper. Every photo is a plate
    like the rest of the site (hairline, radius, grain, true colour); the rows rise
