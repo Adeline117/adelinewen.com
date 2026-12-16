@@ -11,6 +11,7 @@ AUTHOR={Lindsay Zastrow and Cheri Allen and Leah Ingold and Adeline Wen and Yan 
 TITLE={Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters},
 BOOKTITLE={2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC'26), Bellevue, WA, USA, October 4-7},
 YEAR={2026},
+DOI={10.1109/SMC63593.2026.11788925},
 }`,
 };
 

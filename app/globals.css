@@ -622,6 +622,8 @@ body.dark .stage-sec .plate img { filter: saturate(0.62) sepia(0.08) brightness(
 
 /* a paper's BibTeX, folded under its entry */
 .cite { margin-top: 12px; }
+/* Research: a paper's other homes (publisher, DOI, project page), one quiet mono line */
+.plinks { margin-top: 8px; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); }
 .cite summary { display: inline-block; cursor: pointer; list-style: none; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--ulink); padding-bottom: 4px; transition: color var(--dur-fast) var(--ease); }
 .cite summary::-webkit-details-marker { display: none; }
 .cite[open] summary, .cite summary:focus-visible { color: var(--ink); }

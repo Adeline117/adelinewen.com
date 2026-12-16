@@ -12,7 +12,7 @@ import { flushSync } from "react-dom";
 
 type Lang = "en" | "zh";
 type Section = { label: string; title: ReactNode; lead: ReactNode; more: { text: string; href: string } };
-type TL = { y: string; h: string; d: string; href?: string; bib?: string };
+type TL = { y: string; h: string; d: string; href?: string; bib?: string; links?: { text: string; href: string }[] };
 // gallery: the event's photographs, shown as a scrolling reel under the row.
 type Honor = { t: string; d: string; m: string; href?: string; gallery?: Shot[] };
 
@@ -34,6 +34,20 @@ type CLink = { label: string; val: string; href: string; download?: boolean };
 
 // wrap text in an inline link (external) when an href is present, else plain text
 // a title that links out (↗), or to a paper PDF on this site, which downloads (↓)
+// a paper's other homes (publisher page, DOI, project page) as one quiet mono line
+const Links = ({ links }: { links: { text: string; href: string }[] }) => (
+  <p className="plinks">
+    {links.map((l, i) => (
+      <span key={l.href}>
+        {i > 0 && <span aria-hidden="true">{" · "}</span>}
+        <a className="tlink" href={l.href} target="_blank" rel="noopener noreferrer">
+          {l.text} ↗
+        </a>
+      </span>
+    ))}
+  </p>
+);
+
 const linked = (text: string, href?: string): ReactNode =>
   !href ? (
     text
@@ -117,15 +131,17 @@ const COPY: Record<
       ),
       lead: (
         <>
-          At the <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">UW CAIS Lab</a> (Collective, AI, and Interactive Systems) with <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Prof. Wei Cai</a>, I work on blockchain and decentralized AI. My main project is airdrop Sybil detection: catching one person who fakes thousands of wallets to farm token giveaways. I also co-author work on interpretable on⁠-⁠chain governance.
+          At the <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">UW CAIS Lab</a> (Collective, AI, and Interactive Systems) with <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Prof. Wei Cai</a>, I work on blockchain and decentralized AI. My main project is airdrop Sybil detection: catching one person who fakes thousands of wallets to farm token giveaways. I also co-author work on interpretable on⁠-⁠chain governance, and work on privacy attacks against synthetic data and on the credibility of civic information.
         </>
       ),
       finding:
         "In the worst airdrop we checked, 92.8% of the tokens went to flagged wallets. In the best, 8.9%.",
       more: { text: "Explore HasciDB ↗", href: "https://hascidb.org" },
       tl: [
-        { y: "Presented · Nanyang Blockchain Conference 2026", h: "HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters", d: "First author. The largest open-source cross-project airdrop Sybil-detection database (hascidb.org, 2.5M+ wallets). With Wei Cai et al.", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc },
-        { y: "Presented · IEEE SMC 2026 · IEEE Xplore", h: "Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters", d: "Co-author. An extension of HasciDB toward interpretable, human-centered airdrop governance. With Wei Cai et al.", href: "/papers/Zastrow2026-Airdrop-Governance-SMC.pdf", bib: BIB.smc },
+        { y: "Presented · Nanyang Blockchain Conference 2026", h: "HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters", d: "First author. The largest open-source cross-project airdrop Sybil-detection database (hascidb.org, 2.5M+ wallets). With Wei Cai et al.", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc, links: [{ text: "CAIS Lab project page", href: "https://sites.uw.edu/weicaics/hascidb/" }] },
+        { y: "Published · IEEE SMC 2026", h: "Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters", d: "Co-author. An extension of HasciDB toward interpretable, human-centered airdrop governance. With Wei Cai et al.", href: "/papers/Zastrow2026-Airdrop-Governance-SMC.pdf", bib: BIB.smc, links: [{ text: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11788925" }, { text: "DOI", href: "https://doi.org/10.1109/SMC63593.2026.11788925" }] },
+        { y: "Project · UW CAIS Lab", h: "Source-Free Membership Inference on Differentially Private Synthetic Data", d: "A black-box membership-inference attack that needs only the released DP synthetic table and public data, not the generator. On MST and PrivBayes it performs on par with white-box attacks, so keeping the generator secret is no defense. Project member, with Wei Cai.", href: "https://sites.uw.edu/weicaics/source-free-membership-inference-on-differentially-private-synthetic-data/" },
+        { y: "Funded project · UW Tacoma Founders Endowment 2026", h: "CivicTrust: AI-Driven Civic Information Credibility Analysis for Equitable Civic Participation in Tacoma’s Multilingual Communities", d: "Scores the credibility of civic information on community social media, using graph anomaly detection and NLP to flag bot amplification, coordinated inauthentic behavior and claims that contradict official sources. Project member, with Wei Cai and Shutong Qu.", href: "https://sites.uw.edu/weicaics/civictrust/" },
       ],
     },
     arena: {
@@ -231,14 +247,16 @@ const COPY: Record<
       ),
       lead: (
         <>
-          我在<a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">华盛顿大学 CAIS 实验室</a>（Collective, AI, and Interactive Systems）跟随 <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Wei Cai 教授</a>做区块链和去中心化 AI 研究。主要方向是空投 Sybil 检测，也就是找出一个人伪造成千上万个钱包来套取代币空投；另外参与可解释的链上治理研究。
+          我在<a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">华盛顿大学 CAIS 实验室</a>（Collective, AI, and Interactive Systems）跟随 <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Wei Cai 教授</a>做区块链和去中心化 AI 研究。主要方向是空投 Sybil 检测，也就是找出一个人伪造成千上万个钱包来套取代币空投；另外参与可解释的链上治理、合成数据的隐私攻击，以及公共信息可信度研究。
         </>
       ),
       finding: "我们查过的空投里，最严重的一个有 92.8% 的代币进了被标记的钱包，最轻的是 8.9%。",
       more: { text: "查看 HasciDB ↗", href: "https://hascidb.org" },
       tl: [
-        { y: "已报告 · 南洋区块链大会 2026", h: "HasciDB：识别加密 Sybil 空投猎人的数据库", d: "第一作者。最大的开源跨项目空投 Sybil 检测数据库（hascidb.org，250 万+ 钱包）。与 Wei Cai 教授等合作。", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc },
-        { y: "已报告 · IEEE SMC 2026 · IEEE Xplore", h: "面向加密空投治理的\u200b以人为本决策支持：\u200b策略型猎手的\u200b可解释行为建模", d: "合作者。HasciDB 的延伸工作，面向可解释、以人为本的空投治理。与 Wei Cai 教授等合作。", href: "/papers/Zastrow2026-Airdrop-Governance-SMC.pdf", bib: BIB.smc },
+        { y: "已报告 · 南洋区块链大会 2026", h: "HasciDB：识别加密 Sybil 空投猎人的数据库", d: "第一作者。最大的开源跨项目空投 Sybil 检测数据库（hascidb.org，250 万+ 钱包）。与 Wei Cai 教授等合作。", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc, links: [{ text: "CAIS 实验室项目页", href: "https://sites.uw.edu/weicaics/hascidb/" }] },
+        { y: "已发表 · IEEE SMC 2026", h: "面向加密空投治理的\u200b以人为本决策支持：\u200b策略型猎手的\u200b可解释行为建模", d: "合作者。HasciDB 的延伸工作，面向可解释、以人为本的空投治理。与 Wei Cai 教授等合作。", href: "/papers/Zastrow2026-Airdrop-Governance-SMC.pdf", bib: BIB.smc, links: [{ text: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11788925" }, { text: "DOI", href: "https://doi.org/10.1109/SMC63593.2026.11788925" }] },
+        { y: "项目 · UW CAIS 实验室", h: "差分隐私合成数据上的\u200b无源成员推断", d: "一种黑盒成员推断攻击：只用公开发布的差分隐私合成数据表和公开参考数据，不需要生成器本身。在 MST 和 PrivBayes 上效果与白盒攻击相当，说明把生成器藏起来并不能起到防御作用。项目成员，与 Wei Cai 教授合作。", href: "https://sites.uw.edu/weicaics/source-free-membership-inference-on-differentially-private-synthetic-data/" },
+        { y: "资助项目 · UW Tacoma Founders Endowment 2026", h: "CivicTrust：AI 驱动的公共信息可信度分析，\u200b助力塔科马多语种社区\u200b公平参与公共事务", d: "评估社区社交媒体上公共信息的可信度，用图异常检测和自然语言处理识别机器人放大、协同造假，以及与官方来源相悖的说法。项目成员，与 Wei Cai 教授、Shutong Qu 合作。", href: "https://sites.uw.edu/weicaics/civictrust/" },
       ],
     },
     arena: {
@@ -575,6 +593,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
                 <div className="y">{item.y}</div>
                 <div className="h">{linked(item.h, item.href)}</div>
                 <div className="dsc">{item.d}</div>
+                {item.links && <Links links={item.links} />}
                 {item.bib && <Cite bib={item.bib} lang={lang} />}
               </li>
             ))}
