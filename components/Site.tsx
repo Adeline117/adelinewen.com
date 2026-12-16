@@ -572,7 +572,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
             decoding="async"
           />
         </span>,
-        <OffClock lang={lang} />,
       )}
 
       {renderSection(
@@ -653,6 +652,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
             <p className="lead">{t.stage.lead}</p>
           </div>
           <div className="right">
+            <OffClock lang={lang} />
             <ul className="credits">
               {t.stage.credits.map((c) => (
                 <li key={c.role}>
