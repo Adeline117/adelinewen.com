@@ -546,6 +546,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
             {lang === "zh" ? "下载完整简历 ↓" : "Download full CV ↓"}
           </a>
         </>,
+        null,
         <span className="plate portrait">
           {/* pre-sized 1x/2x WebP, so next/image has nothing to add */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
