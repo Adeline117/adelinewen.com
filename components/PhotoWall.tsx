@@ -18,7 +18,7 @@ export default function PhotoWall({ label, alt }: { label: string; alt: string }
               row.map(([n, w]) => {
                 const f = `/photos/stage/wall/${String(n).padStart(2, "0")}`;
                 return (
-                  <li key={`${copy}-${n}`} aria-hidden={copy === 1 || undefined}>
+                  <li key={`${copy}-${n}`} aria-hidden={copy > 0 || undefined}>
                     <span className="plate">
                       <picture>
                         <source type="image/avif" srcSet={`${f}-240.avif 1x, ${f}-480.avif 2x`} />
