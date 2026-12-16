@@ -9,7 +9,6 @@ import { BIB, PROFILES } from "./papers";
 import OffClock from "./OffClock";
 import { GALLERY, type Shot } from "./gallery";
 import { flushSync } from "react-dom";
-import { useTheme } from "./useTheme";
 
 type Lang = "en" | "zh";
 type Section = { label: string; title: ReactNode; lead: ReactNode; more: { text: string; href: string } };
@@ -283,7 +282,6 @@ const COPY: Record<
 
 export default function Site({ routeLang }: { routeLang?: Lang }) {
   const [active, setActive] = useState(-1); // -1 = the cover
-  const { dark, flipTheme } = useTheme();
   const [lang, setLang] = useState<Lang>(routeLang ?? "en");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [hp, setHp] = useState(""); // honeypot, humans leave it empty, bots fill it
@@ -490,14 +488,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
               onClick={flipLang}
             >
               {lang === "en" ? "中文" : "EN"}
-            </button>
-            <button
-              className="toggle"
-              aria-label={lang === "zh" ? "切换深色模式" : "Toggle dark mode"}
-              aria-pressed={dark === true}
-              onClick={flipTheme}
-            >
-              ◐
             </button>
           </div>
         </div>

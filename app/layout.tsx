@@ -70,16 +70,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f0ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#110f0d" },
-  ],
+  colorScheme: "dark",
+  themeColor: "#110f0d",
 };
 
-// Light or dark follows the visitor's own system setting. The toggle overrides it for the
-// rest of the visit only (sessionStorage), so the next visit follows the system again.
-const noFlash = `try{localStorage.removeItem('theme');localStorage.removeItem('theme-pick');var p=sessionStorage.getItem('theme-pick');var d=p?p==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.body.classList.add('dark');if(location.pathname.indexOf('/zh')===0)document.documentElement.lang='zh';}catch(e){}`;
+// The site is dark only (body.dark is rendered on the server). This script just sets
+// <html lang> for /zh before paint, and clears the old theme keys from earlier visits.
+const noFlash = `try{localStorage.removeItem('theme');localStorage.removeItem('theme-pick');sessionStorage.removeItem('theme-pick');if(location.pathname.indexOf('/zh')===0)document.documentElement.lang='zh';}catch(e){}`;
 
 const personLd = {
   "@context": "https://schema.org",
@@ -114,7 +111,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${cjk.variable} ${mono.variable}`}>
-      <body suppressHydrationWarning>
+      <body className="dark" suppressHydrationWarning>
         <Lamp />
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />
         <script
