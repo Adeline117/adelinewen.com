@@ -439,7 +439,7 @@ body.dark .stage-sec .plate img { filter: saturate(0.62) sepia(0.08) brightness(
 .wall { align-self: stretch; margin: 12px calc(-1 * clamp(24px, 5vw, 72px)) 0; display: grid; gap: 10px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .wall-track { display: flex; gap: 10px; width: max-content; list-style: none; animation: wallDrift var(--wall-t, 150s) linear infinite; }
 /* one row of the biggest stages, laid twice per loop half; timed to the old drift speed */
-.wall-row { --wall-t: 293s; }
+.wall-row { --wall-t: 323s; }
 .wall-row.rev .wall-track { animation-direction: reverse; }
 .wall-row:hover .wall-track { animation-play-state: paused; }
 .wall .plate { display: block; height: clamp(64px, 6.5vw, 120px); transition: border-color var(--dur-fast) var(--ease); }
