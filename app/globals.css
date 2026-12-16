@@ -272,8 +272,6 @@ nav .links button.active::after { transform: scaleX(1); }
 /* break Chinese only at spaces and marked phrase boundaries (zero-width spaces in the copy), never inside a word like 支持 */
 :lang(zh) .hero .sub, :lang(zh) .tl .h { word-break: keep-all; overflow-wrap: anywhere; }
 .sec .lead { margin-top: 32px; max-width: 32em; font-size: clamp(16px, 1.5vw, 17px); line-height: 1.72; color: var(--text); }
-/* a second paragraph under the lead: the same voice, one line-height below */
-.sec .lead.finding { margin-top: 1.72em; }
 /* About: the portrait sits beside the intro, photo left and words right, top-aligned,
    in natural colour (a plate like every other photo); label, title and link span both */
 #about .left { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; align-content: start; }
