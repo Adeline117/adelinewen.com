@@ -48,7 +48,7 @@ const COPY: Record<
     honors: { label: string; title: ReactNode; items: Honor[] };
     research: Section & { finding: string; tl: TL[] };
     arena: Section;
-    stage: { label: string; title: ReactNode; lead: string; credits: { role: string; work: ReactNode }[] };
+    stage: { label: string; title: ReactNode; lead: string };
     contact: { label: string; title: ReactNode; lead: string; links: CLink[]; form: Form };
   }
 > = {
@@ -136,14 +136,7 @@ const COPY: Record<
           Earlier, on <em>stage</em>.
         </>
       ),
-      lead: "Before research, I grew up holding a microphone.",
-      credits: [
-        { role: "Feature film", work: <><a className="tlink" href="https://baike.baidu.com/item/%E6%AC%A7%E7%88%B8%E7%9A%84%E6%83%85%E4%BA%BA/20287640" target="_blank" rel="noopener noreferrer"><i>Superposition of Love</i></a> (2017), released in cinemas across China</> },
-        { role: "Performer", work: "CCTV-14" },
-        { role: "Host", work: "Hubei Children's Spring Festival Gala, four years running" },
-        { role: "Recitation", work: "Hubei TV, Voice of Kids" },
-        { role: "Awards", work: "60+ in recitation, speech and hosting, 30+ of them national or international" },
-      ],
+      lead: "Before research, I grew up holding a microphone: performing on CCTV-14, hosting the Hubei Children’s Spring Festival Gala four years running, reciting on Hubei TV’s Voice of Kids, and acting in one film. Some recitation and speech awards came along the way.",
     },
     contact: {
       label: "06 · Contact",
@@ -256,14 +249,7 @@ const COPY: Record<
           更早以前，在<em>舞台</em>上
         </>
       ),
-      lead: "做研究之前，我是拿着话筒长大的。",
-      credits: [
-        { role: "电影", work: <><a className="tlink" href="https://baike.baidu.com/item/%E6%AC%A7%E7%88%B8%E7%9A%84%E6%83%85%E4%BA%BA/20287640" target="_blank" rel="noopener noreferrer">《欧爸的情人》</a>（2017），全国院线上映</> },
-        { role: "演出", work: "CCTV-14 少儿频道" },
-        { role: "主持", work: "湖北少儿春晚，连续四年" },
-        { role: "朗诵", work: "湖北卫视《童声朗朗》" },
-        { role: "奖项", work: "朗诵、演讲与主持奖项 60+，其中国家级与国际级 30+" },
-      ],
+      lead: "做研究之前，我是拿着话筒长大的：在 CCTV-14 少儿频道演出过，连续四年主持湖北少儿春晚，上过湖北卫视《童声朗朗》，也演过一部电影。朗诵、演讲和主持也拿过一些奖。",
     },
     contact: {
       label: "06 · 联系",
@@ -653,14 +639,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
           </div>
           <div className="right">
             <OffClock lang={lang} />
-            <ul className="credits">
-              {t.stage.credits.map((c) => (
-                <li key={c.role}>
-                  <span className="cr-role">{c.role}</span>
-                  <span className="cr-work">{c.work}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
         <div className="stage-reel">

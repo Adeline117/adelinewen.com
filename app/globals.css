@@ -139,7 +139,7 @@ h1, h2, .tl li .h { text-wrap: balance; }
 /* CJK display micro-typography: let trailing 。／，hang past the edge (Safari),
    and use proportional widths so full-width punctuation stops carrying a full em */
 h1, h2 { hanging-punctuation: allow-end; font-variant-east-asian: proportional-width; }
-.hero .sub, .sec .lead, .tl li .dsc, .honors .hd, .cr-work, .smap figcaption { text-wrap: pretty; }
+.hero .sub, .sec .lead, .tl li .dsc, .honors .hd, .smap figcaption { text-wrap: pretty; }
 
 /* skip-to-content for keyboard users */
 .skip { position: fixed; top: -60px; left: 16px; z-index: 20; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r); font-family: var(--font-mono), monospace; font-size: var(--fs-label); text-decoration: none; transition: top var(--dur-fast) var(--ease); }
@@ -267,7 +267,7 @@ nav .links button.active::after { transform: scaleX(1); }
 /* hanzi set tight: Latin display tracking crushes them, wide caps tracking spaces them into "关 于" */
 :lang(zh) .sec h2 { letter-spacing: 0; line-height: 1.12; }
 /* no lone character on a paragraph's last line, and no line opening on closing punctuation */
-:lang(zh) .sec .lead, :lang(zh) .tl li .dsc, :lang(zh) .honors .hd, :lang(zh) .cr-work { line-break: strict; }
+:lang(zh) .sec .lead, :lang(zh) .tl li .dsc, :lang(zh) .honors .hd { line-break: strict; }
 :lang(zh) .label, :lang(zh) .cform label, :lang(zh) .cover-foot .hint, :lang(zh) .strip-cap { letter-spacing: 0.08em; }
 /* break Chinese only at spaces and marked phrase boundaries (zero-width spaces in the copy), never inside a word like 支持 */
 :lang(zh) .hero .sub, :lang(zh) .tl .h { word-break: keep-all; overflow-wrap: anywhere; }
@@ -411,14 +411,10 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 .lb-bar button { width: 44px; height: 44px; border-radius: var(--pill); border: 1px solid rgba(247, 245, 241, 0.24); background: none; color: inherit; cursor: pointer; font-size: var(--fs-sm); }
 .lb-bar button:disabled { opacity: 0.3; cursor: default; }
 
-/* Earlier: credits as a typeset list (role in mono caps, work in serif), the
-   counts beneath the lead, and the photo reel running the full measure below */
+/* Earlier: the childhood paragraph left, Off the clock right, and the photo
+   reel running the full measure below */
 .stage-sec { flex-direction: column; }
 .stage-sec > .inner, .stage-reel { width: 100%; }
-.credits { list-style: none; border-top: 1px solid var(--line); }
-.credits li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.cr-role { font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
-.cr-work { font-size: var(--fs-md); line-height: 1.4; color: var(--ink); }
 .stage-reel { max-width: var(--measure); margin: clamp(32px, 4.5vh, 48px) auto 0; }
 /* the wall: four full-bleed rows drifting at different speeds, neighbours in
    opposite directions, edges dissolving into the paper. Every photo is a plate
@@ -554,7 +550,6 @@ body.dark .plate img, body.dark .plate video { filter: brightness(0.85) saturate
 @media (hover: hover) and (pointer: fine) { .str-sound:hover { color: var(--ink); border-color: var(--ink); } }
 @media (pointer: coarse) { .str-sound { min-height: 44px; } .strings svg { cursor: default; } }
 @media (prefers-reduced-motion: reduce) { .wall-track { animation: none !important; } .wall-row { overflow-x: auto; } .wall { mask-image: none; } }
-@media (max-width: 600px) { .credits li { grid-template-columns: 1fr; gap: 4px; } }
 
 /* contact form */
 .cform { display: flex; flex-direction: column; gap: 16px; max-width: 420px; margin-top: 32px; }
