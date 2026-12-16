@@ -717,22 +717,12 @@ main:focus { outline: none; } /* skip-link target — focused programmatically, 
 
 /* ===== Motion set-pieces ===== */
 
-/* Theme flip: circular ink wipe expanding from the toggle click point.
-   Progressive enhancement via the View Transitions API. */
-.theme-wiping body { transition: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-/* theme flip: circular ink wipe (scoped — other view transitions get the fade) */
-:root.theme-wiping::view-transition-new(root) { animation: themeWipe var(--dur) var(--ease); }
-/* language switch: a soft crossfade instead of a hard swap */
 /* language swap: the old page is gone before the new one arrives, so EN and ZH never print over each other */
-:root:not(.theme-wiping)::view-transition-old(root) { animation: vtFadeOut var(--dur-fast) var(--ease) both; }
-:root:not(.theme-wiping)::view-transition-new(root) { animation: vtFadeIn var(--dur-fast) var(--ease) calc(var(--dur-fast) * 0.6) both; }
+::view-transition-old(root) { animation: vtFadeOut var(--dur-fast) var(--ease) both; }
+::view-transition-new(root) { animation: vtFadeIn var(--dur-fast) var(--ease) calc(var(--dur-fast) * 0.6) both; }
 @keyframes vtFadeOut { to { opacity: 0; } }
 @keyframes vtFadeIn { from { opacity: 0; } }
-@keyframes themeWipe {
-  from { clip-path: circle(0 at var(--wx, 50%) var(--wy, 50%)); }
-  to { clip-path: circle(150% at var(--wx, 50%) var(--wy, 50%)); }
-}
 
 /* Cover exit: the two name lines drift up at different rates and fade as the
    reader scrolls away — depth without JS (compositor-only scroll timeline) */
