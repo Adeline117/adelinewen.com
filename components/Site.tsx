@@ -560,17 +560,18 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
             {lang === "zh" ? "下载完整简历 ↓" : "Download full CV ↓"}
           </a>
         </>,
-        // pre-sized 1x/2x WebP, so next/image has nothing to add
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          className="portrait"
-          src="/photos/portrait-180.webp"
-          srcSet="/photos/portrait-180.webp 1x, /photos/portrait-360.webp 2x"
-          width={180}
-          height={225}
-          alt={lang === "zh" ? "Adeline Wen 的照片" : "Photo of Adeline Wen"}
-          decoding="async"
-        />,
+        <span className="plate portrait">
+          {/* pre-sized 1x/2x WebP, so next/image has nothing to add */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/photos/portrait-180.webp"
+            srcSet="/photos/portrait-180.webp 1x, /photos/portrait-360.webp 2x"
+            width={180}
+            height={225}
+            alt={lang === "zh" ? "Adeline Wen 的照片" : "Photo of Adeline Wen"}
+            decoding="async"
+          />
+        </span>,
         <OffClock lang={lang} />,
       )}
 
