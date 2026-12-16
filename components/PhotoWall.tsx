@@ -4,15 +4,17 @@ import { WALL } from "./wall";
 // one picture. Pure CSS (each row is the list twice, translated by
 // half its width); each photo is a .plate like every other photo on the site.
 // A row stops under the pointer; reduced motion gets plain scrollable rows.
-// The first copy of the row carries a description, so the photos can be found in image
-// search; the duplicate copy (there only to make the loop seamless) stays silent.
+// The first pass of the row carries a description, so the photos can be found in image
+// search; the repeats (there only to make the loop seamless) stay silent.
 export default function PhotoWall({ label, alt }: { label: string; alt: string }) {
   return (
     <div className="wall" role="group" aria-label={label}>
       {WALL.map((row, r) => (
         <div className={`wall-row${r % 2 ? " rev" : ""}`} key={r}>
           <ul className="wall-track">
-            {[0, 1].map((copy) =>
+            {/* the list is short, so each half of the loop holds it twice: a half
+                always outruns the widest screen, and the -50% loop stays seamless */}
+            {[0, 1, 2, 3].map((copy) =>
               row.map(([n, w]) => {
                 const f = `/photos/stage/wall/${String(n).padStart(2, "0")}`;
                 return (
