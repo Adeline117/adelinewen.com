@@ -310,32 +310,30 @@ nav .links button.active::after { transform: scaleX(1); }
 .tlink:focus-visible { background-size: 100% 1px; }
 
 /* ===== Talks & Honors — its own full-width chapter =====
-   Each event: title + place/date on one line, the description under it,
-   then the event's photo reel across the full measure. */
+   Each event is one compact row, like a résumé line: a small cover photo
+   (the event's whole set opens from it), then place/date, title and one line.
+   Two to a row on wide screens. */
 .honors-inner { width: 100%; max-width: var(--measure); margin: 0 auto; }
 .honors-wrap { margin-top: clamp(32px, 5vh, 56px); }
 .honors { list-style: none; }
-.honors > li { padding: 24px 0 28px; border-top: 1px solid var(--line); }
+.honors > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); }
 .honors > li:last-child { border-bottom: 1px solid var(--line); }
-.honors .hrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; row-gap: 6px; align-items: baseline; }
-.honors .hd { grid-column: 1; max-width: 68ch; margin: 0; }
-.honors .hn { margin: 0; font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-lg); font-weight: 330; line-height: 1.15; color: var(--ink); }
-.honors .hd { font-size: var(--fs-body); line-height: 1.5; color: var(--text); }
-.honors .hm { font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); white-space: nowrap; text-align: right; }
-/* on a wide screen the honours sit two to a row, so the section is half as tall: each
-   reads place and date, then title and line, its reel along the bottom so neighbours align */
+.honors .hrow { display: grid; grid-template-columns: 1fr; row-gap: 4px; }
+.honors .hm { grid-row: 1; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); }
+.honors .hn { margin: 0; font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-md); font-weight: 330; line-height: 1.2; color: var(--ink); }
+.honors .hd { margin: 0; max-width: 68ch; font-size: var(--fs-body); line-height: 1.5; color: var(--text); }
+/* the cover: a fixed 4:3 plate; a mono count in its corner says there are more */
+.hcover { display: block; width: 112px; height: 84px; padding: 0; cursor: zoom-in; transition: border-color var(--dur-fast) var(--ease); }
+.hcover:hover { border-color: var(--ink); }
+.hcover:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hc-n { position: absolute; right: 6px; bottom: 6px; z-index: 1; min-width: 20px; padding: 2px 6px; border-radius: var(--pill); background: var(--nav-bg); color: var(--ink); font-family: var(--font-mono), monospace; font-size: 10px; line-height: 1.4; letter-spacing: 0.04em; text-align: center; }
 @media (min-width: 1024px) {
   .honors { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .honors > li { display: flex; flex-direction: column; }
   .honors > li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); }
-  .honors > li .strip-wrap { margin-top: auto; padding-top: 16px; }
-  .honors .hrow { grid-template-columns: 1fr; row-gap: 6px; }
-  .honors .hm { grid-row: 1; text-align: left; }
 }
 @media (max-width: 480px) {
-  .honors .hrow { grid-template-columns: 1fr; row-gap: 4px; }
-  .honors .hn { font-size: var(--fs-md); }
-  .honors .hm { text-align: left; }
+  .honors > li { column-gap: 14px; }
+  .hcover { width: 88px; height: 66px; }
 }
 
 /* ===== Photo plates =====
