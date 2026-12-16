@@ -318,14 +318,15 @@ body.dark .sec .portrait img { filter: grayscale(1) sepia(0.18) brightness(0.85)
 .tlink:focus-visible { background-size: 100% 1px; }
 
 /* ===== Talks & Honors — its own full-width chapter =====
-   Each event is one compact row, like a résumé line: a small cover photo
-   (the event's whole set opens from it), then place/date, title and one line.
-   Two to a row on wide screens. */
+   One vertical timeline, newest first, drawn like the résumé's: the date in a
+   mono gutter, a dot on the hairline, then the event's cover and its lines. */
 .honors-inner { width: 100%; max-width: var(--measure); margin: 0 auto; }
 .honors-wrap { margin-top: clamp(32px, 5vh, 56px); }
 .honors { list-style: none; }
-.honors > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); }
-.honors > li:last-child { border-bottom: 1px solid var(--line); }
+.honors > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 24px; }
+.hdate { padding-top: 21px; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.hbody { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; padding: 18px 0 18px 24px; border-left: 1px solid var(--line); }
+.hbody::before { content: ""; position: absolute; left: -4.5px; top: 24px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
 .honors .hrow { display: grid; grid-template-columns: 1fr; row-gap: 4px; }
 .honors .hm { grid-row: 1; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); }
 .honors .hn { margin: 0; font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-md); font-weight: 330; line-height: 1.2; color: var(--ink); }
@@ -335,12 +336,14 @@ body.dark .sec .portrait img { filter: grayscale(1) sepia(0.18) brightness(0.85)
 .hcover:hover { border-color: var(--ink); }
 .hcover:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hc-n { position: absolute; right: 6px; bottom: 6px; z-index: 1; min-width: 20px; padding: 2px 6px; border-radius: var(--pill); background: var(--nav-bg); color: var(--ink); font-family: var(--font-mono), monospace; font-size: 10px; line-height: 1.4; letter-spacing: 0.04em; text-align: center; }
-@media (min-width: 1024px) {
-  .honors { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .honors > li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); }
-}
-@media (max-width: 480px) {
-  .honors > li { column-gap: 14px; }
+/* phones: no gutter. The line runs down the left edge, each event opens with its
+   date, and the cover sits beside the title block */
+@media (max-width: 600px) {
+  .honors > li { display: block; position: relative; padding-left: 18px; border-left: 1px solid var(--line); margin-left: 4px; }
+  .honors > li::before { content: ""; position: absolute; left: -4.5px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
+  .hdate { display: block; padding-top: 18px; }
+  .hbody { border-left: 0; padding: 8px 0 18px; column-gap: 14px; }
+  .hbody::before { display: none; }
   .hcover { width: 88px; height: 66px; }
 }
 
