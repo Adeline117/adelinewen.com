@@ -106,6 +106,19 @@ export default function PhotoStrip({ shots, label, lang, even = false, cover = f
     if (lb) land(want.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lb]);
+  // the lightbox plays only the photo on screen: whenever that changes (paging, swiping,
+  // opening), its Live Photo starts and every other one pauses. Calm visitors get
+  // controls instead of autoplay.
+  useEffect(() => {
+    const list = big.current;
+    if (!lb || !box.current?.open || !list) return;
+    Array.from(list.children).forEach((li, i) => {
+      const v = li.querySelector("video");
+      if (!v) return;
+      if (i === idx && !calm()) v.play().catch(() => {});
+      else if (i !== idx) v.pause();
+    });
+  }, [idx, lb]);
   const step = (dir: 1 | -1) => {
     const n = Math.min(shots.length - 1, Math.max(0, idx + dir));
     (big.current?.children[n] as HTMLElement | undefined)?.scrollIntoView({
@@ -139,7 +152,7 @@ export default function PhotoStrip({ shots, label, lang, even = false, cover = f
         {lb && shots.map((s, i) => (
           <li key={s.src}>
             {s.live ? (
-              <video src={s.live} poster={`${stem(s)}-720.webp`} muted loop playsInline preload="none" width={s.w} height={s.h} aria-label={alt(i)} />
+              <video src={s.live} poster={`${stem(s)}-720.webp`} muted loop playsInline preload="none" controls={calm()} width={s.w} height={s.h} aria-label={alt(i)} />
             ) : (
               <Pic s={s} alt={alt(i)} sizes="100vw" />
             )}
