@@ -16,6 +16,20 @@ type TL = { y: string; h: string; d: string; href?: string; bib?: string };
 // gallery: the event's photographs, shown as a scrolling reel under the row.
 type Honor = { t: string; d: string; m: string; href?: string; gallery?: Shot[] };
 
+// Honors: how many events of the newest year show before the rest fold
+const HONOR_SHOW = 6;
+// group events (already newest first) by the year in their date, keeping order
+function honorYears(items: Honor[]): { year: string; items: Honor[] }[] {
+  const groups: { year: string; items: Honor[] }[] = [];
+  for (const h of items) {
+    const year = h.m.match(/\d{4}/)?.[0] ?? "";
+    const last = groups[groups.length - 1];
+    if (last && last.year === year) last.items.push(h);
+    else groups.push({ year, items: [h] });
+  }
+  return groups;
+}
+
 type CLink = { label: string; val: string; href: string; download?: boolean };
 
 // wrap text in an inline link (external) when an href is present, else plain text
@@ -596,29 +610,53 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         </div>
       </section>
 
-      {/* 04, Talks & Honors — one vertical timeline, newest first; each event's photos behind a cover */}
+      {/* 04, Talks & Honors — one vertical timeline, newest first, grouped by year: the newest year
+          open (up to HONOR_SHOW events, the rest folded), earlier years folded to one row each */}
       <section className="sec honors-sec" id="honors" data-i={3} ref={(el) => {
         secRefs.current[3] = el;
       }}>
         <div className="honors-inner">
           <div className="label">{t.honors.label}</div>
           <h2>{t.honors.title}</h2>
-          <ul className="honors honors-wrap">
-            {t.honors.items.map((h) => (
-              <li key={h.t}>
-                {/* h.m is "place · date": the date goes to the gutter, the place over the title */}
-                <span className="hdate">{h.m.split(" · ")[1]}</span>
-                <div className="hbody">
-                  {h.gallery && <PhotoStrip shots={h.gallery} label={h.t} lang={lang} cover />}
-                  <div className="hrow">
-                    <h3 className="hn">{linked(h.t, h.href)}</h3>
-                    <span className="hm">{h.m.split(" · ")[0]}</span>
-                    <p className="hd">{h.d}</p>
+          <div className="honors-wrap">
+            {honorYears(t.honors.items).map((g, gi) => {
+              const zh = lang === "zh";
+              const row = (h: Honor) => (
+                <li key={h.t}>
+                  {/* h.m is "place · date": the date goes to the gutter, the place over the title */}
+                  <span className="hdate">{h.m.split(" · ")[1]}</span>
+                  <div className="hbody">
+                    {h.gallery && <PhotoStrip shots={h.gallery} label={h.t} lang={lang} cover />}
+                    <div className="hrow">
+                      <h3 className="hn">{linked(h.t, h.href)}</h3>
+                      <span className="hm">{h.m.split(" · ")[0]}</span>
+                      <p className="hd">{h.d}</p>
+                    </div>
                   </div>
+                </li>
+              );
+              // a fold is one timeline row: the year (or nothing) in the gutter, a hollow dot, a count
+              const fold = (gutter: string, text: string, items: Honor[], cls: string) => (
+                <details className={`hfold ${cls}`} key={`${g.year}-${cls}`}>
+                  <summary>
+                    <span className="hdate">{gutter}</span>
+                    <span className="hsum">{text}</span>
+                  </summary>
+                  <ul className="honors">{items.map(row)}</ul>
+                </details>
+              );
+              if (gi > 0) return fold(g.year, zh ? `${g.items.length} 项` : `${g.items.length} ${g.items.length === 1 ? "event" : "events"}`, g.items, "hyear");
+              // the newest year is open; past HONOR_SHOW, the rest fold (never a fold of one)
+              const cut = g.items.length > HONOR_SHOW + 1 ? HONOR_SHOW : g.items.length;
+              const rest = g.items.slice(cut);
+              return (
+                <div className="hgroup" key={g.year}>
+                  <ul className="honors">{g.items.slice(0, cut).map(row)}</ul>
+                  {rest.length > 0 && fold("", zh ? `再显示 ${rest.length} 项` : `${rest.length} more`, rest, "hmore")}
                 </div>
-              </li>
-            ))}
-          </ul>
+              );
+            })}
+          </div>
         </div>
       </section>
 

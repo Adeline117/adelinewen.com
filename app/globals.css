@@ -324,6 +324,17 @@ nav .links button.active::after { transform: scaleX(1); }
 .hdate { padding-top: 21px; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); white-space: nowrap; }
 .hbody { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; padding: 18px 0 18px 24px; border-left: 1px solid var(--line); }
 .hbody::before { content: ""; position: absolute; left: -4.5px; top: 24px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
+/* folds (a past year, or the rest of a long year): one timeline row with a hollow dot
+   and a mono count; opening it continues the same line below */
+.hfold > summary { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 24px; list-style: none; cursor: pointer; }
+.hfold > summary::-webkit-details-marker { display: none; }
+.hsum { position: relative; padding: 18px 0 18px 24px; border-left: 1px solid var(--line); font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--ink); }
+.hsum::before { content: ""; position: absolute; left: -4.5px; top: 23px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ink); background: var(--bg); box-sizing: border-box; }
+.hsum::after { content: " ↓"; color: var(--mute); }
+.hfold[open] > summary .hsum::after { content: " ↑"; }
+.hfold > summary:hover .hsum, .hfold > summary:focus-visible .hsum { text-decoration: underline; text-underline-offset: 4px; }
+.hfold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hfold.hyear > summary .hdate { color: var(--ink); }
 .honors .hrow { display: grid; grid-template-columns: 1fr; row-gap: 4px; }
 .honors .hm { grid-row: 1; font-family: var(--font-mono), monospace; font-size: var(--fs-cap); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--mute); }
 .honors .hn { margin: 0; font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-md); font-weight: 330; line-height: 1.2; color: var(--ink); }
@@ -342,6 +353,11 @@ nav .links button.active::after { transform: scaleX(1); }
   .hbody { border-left: 0; padding: 8px 0 18px; column-gap: 14px; }
   .hbody::before { display: none; }
   .hcover { width: 88px; height: 66px; }
+  .hfold > summary { display: block; position: relative; padding-left: 18px; border-left: 1px solid var(--line); margin-left: 4px; }
+  .hfold > summary .hdate { display: block; padding-top: 18px; }
+  .hfold > summary .hdate:empty { display: none; }
+  .hsum { display: block; border-left: 0; padding: 8px 0 18px; }
+  .hsum::before { left: -22.5px; top: 12px; }
 }
 
 /* ===== Photo plates =====
