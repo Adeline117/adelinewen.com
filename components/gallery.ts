@@ -61,12 +61,10 @@ export const GALLERY = {
   // childhood stage and screen work; names on screens and posters blurred or left out
   stage: [
     { src: "/photos/stage/12.jpg", w: 960, h: 720, alt: ["Some of the trophies", "部分奖杯"] },
-    { src: "/photos/stage/16.jpg", w: 480, h: 720, alt: ["In white, with a tiara", "白裙，小皇冠"] },
     { src: "/photos/stage/03.jpg", w: 1231, h: 720, alt: ["Performing on CCTV-14", "在 CCTV-14 少儿频道演出"] },
     { src: "/photos/stage/17.jpg", w: 540, h: 720, alt: ["Beside her own poster at the 2020 Future Dream Children's Spring Festival Gala", "2020「未来梦」少儿春晚，站在自己的海报旁"] },
     { src: "/photos/stage/18.jpg", w: 942, h: 720, alt: ["Mid-laugh on Hubei TV's Voice of Kids", "湖北卫视《童声朗朗》节目中"] },
     { src: "/photos/stage/01.jpg", w: 960, h: 720, alt: ["Hosting on Hubei TV", "在湖北卫视主持"] },
     { src: "/photos/stage/20.jpg", w: 1079, h: 720, alt: ["Performing alongside CCTV-14 children’s hosts Ju Ping, Hong Guoguo, Lü Paopao, Brother Jindou, Sister Yueliang and Brother Zhima", "与 CCTV-14 少儿频道主持人鞠萍、红果果、绿泡泡、金豆哥哥、月亮姐姐、芝麻哥哥同台演出"] },
-    { src: "/photos/stage/14.jpg", w: 540, h: 720, alt: ["Two pipas, after the show", "演出后，两把琵琶"] },
   ],
 } satisfies Record<string, Shot[]>;

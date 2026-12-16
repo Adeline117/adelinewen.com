@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { BRIDGE, H, NUT, PipaBody, STRINGS, W, base } from "./pipa";
 
-// About › Off the clock. The interests in one line of type, each (but the pipa) with a
+// Earlier › Off the clock. The interests in one line of type, each (but the pipa) with a
 // small ink mark that moves on its own now and then, and when hovered or tapped; then the pipa itself, drawn
 // lying on its side, with four strings you can pluck. Sweep across them and each string
 // you cross bends where you crossed it and rings down as a damped oscillation (run only
@@ -14,7 +14,7 @@ const L = {
     h: "Off the clock",
     // the two with something to show say it in the sentence; the rest are named lightly.
     // A number is the index of a mark in GLYPHS: chess, poker, skydiving, film
-    line: ["Pipa, to Level 10. ", [3, "Documentaries"], ", one of them past a million organic views on Douyin, China’s TikTok. Also ", [0, "chess"], ", ", [1, "poker"], " and ", [2, "skydiving"], "."],
+    line: ["Pipa since childhood; I passed Level 10. ", [3, "Documentaries"], ", one of them past a million organic views on Douyin, China’s TikTok. Also ", [0, "chess"], ", ", [1, "poker"], " and ", [2, "skydiving"], "."],
     cap: "Four strings, tuned A D E A. Sweep across them to pluck.",
     on: "Sound on",
     off: "Sound off",
@@ -22,7 +22,7 @@ const L = {
   },
   zh: {
     h: "工作之外",
-    line: ["琵琶考到十级。拍", [3, "纪录片"], "，有一条在抖音自然播放破百万。闲时下", [0, "国际象棋"], "、打", [1, "德州扑克"], "，也", [2, "跳伞"], "。"],
+    line: ["从小学琵琶，考过十级。拍", [3, "纪录片"], "，有一条在抖音自然播放破百万。闲时下", [0, "国际象棋"], "、打", [1, "德州扑克"], "，也", [2, "跳伞"], "。"],
     cap: "四根弦，定弦 A D E A。划过琴弦即可拨响。",
     on: "声音：开",
     off: "声音：关",
