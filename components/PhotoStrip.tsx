@@ -9,8 +9,8 @@ import type { Shot } from "./gallery";
 // - fixed row height, natural widths: mixed portrait/landscape widths mean the
 //   next picture always peeks past the edge — the scroll affordance is free
 // - prev/next buttons exist only for fine pointers with hover (CSS)
-// - Live Photos loop silently while half on screen; reduced-motion or
-//   Save-Data visitors get the still
+// - Live Photos loop silently while half on screen (in a reel; a cover is a
+//   still), and in the lightbox; reduced-motion or Save-Data visitors get the still
 // - every photo opens a native <dialog> lightbox (focus trap + Esc for free)
 // Every photo ships as 240/480/720px-tall AVIF + WebP (plus the 720 JPEG as
 // the universal fallback); the browser picks format and size for its screen.
@@ -36,8 +36,13 @@ function Pic({ s, alt, sizes, lazy = true }: { s: Shot; alt: string; sizes: stri
   );
 }
 
+// cover: the honours list shows one small cover per event (its lead shot, a still even
+// for a Live Photo); the whole set opens in the lightbox, where Live Photos play
+const COVER = { w: 112, h: 84 };
+const coverSizes = (s: Shot) => `${Math.round(Math.max(COVER.w, (COVER.h * s.w) / s.h))}px`;
+
 // even: every photo the same height (no enlarged lead) — for reels with no single hero shot
-export default function PhotoStrip({ shots, label, lang, even = false }: { shots: Shot[]; label: string; lang: "en" | "zh"; even?: boolean }) {
+export default function PhotoStrip({ shots, label, lang, even = false, cover = false }: { shots: Shot[]; label: string; lang: "en" | "zh"; even?: boolean; cover?: boolean }) {
   const reel = useRef<HTMLDivElement>(null); // the element that actually scrolls
   const box = useRef<HTMLDialogElement>(null);
   const big = useRef<HTMLUListElement>(null);
@@ -118,6 +123,67 @@ export default function PhotoStrip({ shots, label, lang, even = false }: { shots
   const zh = lang === "zh";
   const alt = (i: number) => shots[i].alt[zh ? 1 : 0];
 
+  const lightbox = (
+    <dialog
+      ref={box}
+      className="lightbox"
+      aria-label={label}
+      onClick={(e) => e.target === e.currentTarget && box.current?.close()}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft") step(-1);
+      }}
+      onClose={() => box.current?.querySelectorAll("video").forEach((v) => v.pause())}
+    >
+      <ul ref={big} role="list" onScroll={onBigScroll}>
+        {lb && shots.map((s, i) => (
+          <li key={s.src}>
+            {s.live ? (
+              <video src={s.live} poster={`${stem(s)}-720.webp`} muted loop playsInline preload="none" width={s.w} height={s.h} aria-label={alt(i)} />
+            ) : (
+              <Pic s={s} alt={alt(i)} sizes="100vw" />
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="lb-cap" aria-live="polite">{alt(idx)}</p>
+      <div className="lb-bar">
+        <span className="lb-count">
+          {idx + 1} / {shots.length}
+        </span>
+        <button type="button" onClick={() => step(-1)} disabled={idx === 0} aria-label={zh ? "上一张" : "Previous"}>
+          ←
+        </button>
+        <button type="button" onClick={() => step(1)} disabled={idx === shots.length - 1} aria-label={zh ? "下一张" : "Next"}>
+          →
+        </button>
+        <button type="button" onClick={() => box.current?.close()} aria-label={zh ? "关闭" : "Close"}>
+          ✕
+        </button>
+      </div>
+    </dialog>
+  );
+
+  if (cover) {
+    const s = shots[0];
+    return (
+      <div className="hcover-wrap">
+        <button
+          type="button"
+          className="plate hcover"
+          onClick={() => open(0)}
+          aria-label={zh ? `查看 ${label} 的 ${shots.length} 张照片` : `View ${shots.length} photos: ${label}`}
+        >
+          <Pic s={s} alt="" sizes={coverSizes(s)} />
+          <span className="hc-n" aria-hidden="true">
+            {shots.length}
+          </span>
+        </button>
+        {lightbox}
+      </div>
+    );
+  }
+
   return (
     <div className={`strip-wrap${even ? " even" : ""}${edge.start ? " at-start" : ""}${edge.end ? " at-end" : ""}`}>
       <div className="strip" ref={reel} role="region" aria-label={zh ? `${label} 照片` : `Photos: ${label}`} tabIndex={0}>
@@ -147,45 +213,7 @@ export default function PhotoStrip({ shots, label, lang, even = false }: { shots
       <button type="button" className="strip-btn next" aria-label={zh ? "下一组照片" : "Next photos"} onClick={() => page(1)} disabled={edge.end}>
         →
       </button>
-
-      <dialog
-        ref={box}
-        className="lightbox"
-        aria-label={label}
-        onClick={(e) => e.target === e.currentTarget && box.current?.close()}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") step(1);
-          if (e.key === "ArrowLeft") step(-1);
-        }}
-        onClose={() => box.current?.querySelectorAll("video").forEach((v) => v.pause())}
-      >
-        <ul ref={big} role="list" onScroll={onBigScroll}>
-          {lb && shots.map((s, i) => (
-            <li key={s.src}>
-              {s.live ? (
-                <video src={s.live} poster={`${stem(s)}-720.webp`} muted loop playsInline preload="none" width={s.w} height={s.h} aria-label={alt(i)} />
-              ) : (
-                <Pic s={s} alt={alt(i)} sizes="100vw" />
-              )}
-            </li>
-          ))}
-        </ul>
-        <p className="lb-cap" aria-live="polite">{alt(idx)}</p>
-        <div className="lb-bar">
-          <span className="lb-count">
-            {idx + 1} / {shots.length}
-          </span>
-          <button type="button" onClick={() => step(-1)} disabled={idx === 0} aria-label={zh ? "上一张" : "Previous"}>
-            ←
-          </button>
-          <button type="button" onClick={() => step(1)} disabled={idx === shots.length - 1} aria-label={zh ? "下一张" : "Next"}>
-            →
-          </button>
-          <button type="button" onClick={() => box.current?.close()} aria-label={zh ? "关闭" : "Close"}>
-            ✕
-          </button>
-        </div>
-      </dialog>
+      {lightbox}
     </div>
   );
 }

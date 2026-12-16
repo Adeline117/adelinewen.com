@@ -605,7 +605,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         </div>
       </section>
 
-      {/* 04, Talks & Honors — full width, one photo reel per event */}
+      {/* 04, Talks & Honors — full width, one compact row per event, its photos behind a cover */}
       <section className="sec honors-sec" id="honors" data-i={3} ref={(el) => {
         secRefs.current[3] = el;
       }}>
@@ -615,12 +615,12 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
           <ul className="honors honors-wrap">
             {t.honors.items.map((h) => (
               <li key={h.t}>
+                {h.gallery && <PhotoStrip shots={h.gallery} label={h.t} lang={lang} cover />}
                 <div className="hrow">
                   <h3 className="hn">{linked(h.t, h.href)}</h3>
                   <span className="hm">{h.m}</span>
                   <p className="hd">{h.d}</p>
                 </div>
-                {h.gallery && <PhotoStrip shots={h.gallery} label={h.t} lang={lang} />}
               </li>
             ))}
           </ul>
