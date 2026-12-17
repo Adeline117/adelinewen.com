@@ -110,7 +110,7 @@ const COPY: Record<
         { t: "Paradigm Fellowship 2026", d: "One of about 30 fellows selected worldwide by Paradigm, a crypto and frontier-tech venture firm.", m: "N. California · Aug 2026", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
         { t: "Nanyang Blockchain Conference 2026", d: "Paper presentation, first author: “HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters.”", m: "Singapore · Aug 2026", href: "https://www.ntu.edu.sg/cctf/cctf-community/2026-nanyang-blockchain-conference", gallery: GALLERY.nbc },
         { t: "Y Combinator Startup School 2026", d: "Selected to attend.", m: "San Francisco · Jul 2026", href: "https://www.startupschool.org/", gallery: GALLERY.yc },
-        { t: "Dempsey Startup Competition 2026", d: "Investment Round: top 40 of 174 teams.", m: "Pacific NW · May 2026", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
+        { t: "Dempsey Startup Competition 2026", d: "Advanced to the Investment Round.", m: "Pacific NW · May 2026", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
       ],
     },
     research: {
@@ -202,7 +202,7 @@ const COPY: Record<
         { t: "Paradigm Fellowship 2026", d: "全球约 30 人入选。Paradigm 是专注加密和前沿科技的风投机构。", m: "北加州 · 2026.08", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
         { t: "南洋区块链大会 2026", d: "论文报告（第一作者）：《HasciDB：识别加密 Sybil 空投猎人的数据库》。", m: "新加坡 · 2026.08", href: "https://www.ntu.edu.sg/cctf/cctf-community/2026-nanyang-blockchain-conference", gallery: GALLERY.nbc },
         { t: "Y Combinator Startup School 2026", d: "入选。", m: "旧金山 · 2026.07", href: "https://www.startupschool.org/", gallery: GALLERY.yc },
-        { t: "Dempsey 创业大赛 2026", d: "投资轮，174 支队伍中前 40。", m: "太平洋西北 · 2026.05", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
+        { t: "Dempsey 创业大赛 2026", d: "进入投资轮。", m: "太平洋西北 · 2026.05", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
       ],
     },
     research: {
