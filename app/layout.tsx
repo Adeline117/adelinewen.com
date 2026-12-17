@@ -33,7 +33,7 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://adelinewen.com"),
-  title: "Adeline Wen | Researcher & Builder",
+  title: "Adeline Wen",
   description:
     "Adeline Wen: research assistant at the UW CAIS Lab working on airdrop Sybil detection, and independent developer of arenafi.org, a crypto trader ranking.",
   keywords: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   creator: "Adeline Wen",
   alternates: { canonical: "/", languages: { en: "/", zh: "/zh", "x-default": "/" } },
   openGraph: {
-    title: "Adeline Wen | Researcher & Builder",
+    title: "Adeline Wen",
     description:
       "UW CAIS Lab · independent developer of arenafi.org · blockchain and decentralized-AI research.",
     url: "https://adelinewen.com",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@adewen7",
-    title: "Adeline Wen | Researcher & Builder",
+    title: "Adeline Wen",
     description: "UW CAIS Lab · independent developer of arenafi.org · blockchain & decentralized-AI research.",
   },
 };
@@ -83,7 +83,7 @@ const personLd = {
   "@type": "Person",
   name: "Adeline Wen",
   url: "https://adelinewen.com",
-  jobTitle: "Researcher & Builder",
+  jobTitle: "Undergraduate Research Assistant, UW CAIS Lab",
   description:
     "Economics undergraduate at the University of Washington, research assistant at the UW CAIS Lab working on airdrop Sybil detection (HasciDB), and independent developer of Arena (arenafi.org).",
   image: "https://adelinewen.com/photos/nbc/05.jpg",

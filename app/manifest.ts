@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Adeline Wen — Researcher & Builder",
+    name: "Adeline Wen",
     short_name: "Adeline Wen",
     description: "Decentralized computing research and crafted software.",
     start_url: "/",
