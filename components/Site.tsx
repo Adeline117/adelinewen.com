@@ -75,7 +75,7 @@ const COPY: Record<
     about: Section & { resume: TL[] };
     honors: { label: string; title: ReactNode; items: Honor[] };
     research: Section & { tl: TL[] };
-    arena: Section & { roadmap: { h: string; steps: Road[] }; vision: ReactNode };
+    arena: Section & { roadmap: { h: string; steps: Road[] } };
     stage: { label: string; title: ReactNode; lead: string };
     contact: { label: string; title: ReactNode; lead: string; links: CLink[]; form: Form };
   }
@@ -163,11 +163,6 @@ const COPY: Record<
           { phase: "V3 · Follow", when: "18–36 mo", what: "Copy-trading vaults, advanced bet types, institutional data API." },
         ],
       },
-      vision: (
-        <>
-          Traders compete every day, but no one keeps score. Arena starts by keeping it. <em>The matches come next.</em>
-        </>
-      ),
       more: { text: "Visit arenafi.org ↗", href: "https://arenafi.org" },
     },
     stage: {
@@ -290,11 +285,6 @@ const COPY: Record<
           { phase: "V3 · 跟随", when: "18–36 个月", what: "跟单金库、进阶下注、机构数据 API。" },
         ],
       },
-      vision: (
-        <>
-          交易者其实每天都在比，只是一直没人记分。Arena 先把分记起来，<em>以后再办正式的比赛。</em>
-        </>
-      ),
       more: { text: "访问 arenafi.org ↗", href: "https://arenafi.org" },
     },
     stage: {
@@ -659,8 +649,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
               ))}
             </ol>
           </div>
-
-          <p className="arena-vision">{t.arena.vision}</p>
 
           <a className="more" href={t.arena.more.href} target="_blank" rel="noopener noreferrer">
             {t.arena.more.text}

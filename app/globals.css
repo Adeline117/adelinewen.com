@@ -619,6 +619,7 @@ body.dark .stage-sec .plate img { filter: saturate(0.62) sepia(0.08) brightness(
 .arena-wrap > .lead { max-width: 34em; }
 /* roadmap: three phases on one rule, a dot per phase (filled for the one under way) */
 .aroad { margin-top: 56px; }
+.aroad + .more { margin-top: 48px; }
 .aroad h3 { font-family: var(--font-mono), monospace; font-size: var(--fs-cap); font-weight: 400; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
 .aroad ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 20px; border-top: 1px solid var(--line); }
 .aroad li { position: relative; padding-top: 24px; }
@@ -628,19 +629,12 @@ body.dark .stage-sec .plate img { filter: saturate(0.62) sepia(0.08) brightness(
 .aroad li.now .rw { color: var(--ink); }
 .aroad .rp { display: block; margin-top: 6px; font-family: var(--font-fraunces), var(--font-cjk), serif; font-weight: 330; font-size: var(--fs-md); color: var(--ink); }
 .aroad p { margin-top: 8px; font-size: var(--fs-body); line-height: 1.6; color: var(--text); text-wrap: pretty; }
-/* the section lands on the idea: one large closing line, then the way out */
-.arena-vision { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); padding-right: max(0px, calc(100% - 30em)); font-family: var(--font-fraunces), var(--font-cjk), serif; font-size: var(--fs-2xl); font-weight: 330; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
-.arena-vision em { font-style: italic; }
-:lang(zh) .arena-vision em { font-style: normal; font-weight: 500; }
-:lang(zh) .aroad p, :lang(zh) .arena-vision { line-break: strict; }
-.arena-vision + .more { margin-top: 36px; }
 @media (max-width: 600px) {
   .aroad { margin-top: 40px; }
   .aroad ol { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--line); margin-left: 3px; }
   .aroad li { padding: 0 0 24px 20px; }
   .aroad li:last-child { padding-bottom: 0; }
   .aroad li::before { top: 3px; left: -4px; }
-  .arena-vision { margin-top: 40px; padding-top: 28px; }
 }
 
 /* a paper's BibTeX, folded under its entry */
