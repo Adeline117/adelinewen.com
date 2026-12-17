@@ -107,7 +107,7 @@ const COPY: Record<
       items: [
         { t: "INFORMS Annual Meeting 2026", d: "Poster presentation: “When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts.”", m: "San Francisco · Nov 2026", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "Paper presentation: “Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters.”", m: "Bellevue, WA · Oct 2026", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
-        { t: "Paradigm Fellowship 2026", d: "One of about 30 fellows selected worldwide by Paradigm, a crypto and frontier-tech venture firm.", m: "N. California · Aug 2026", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
+        { t: "Paradigm Fellowship 2026", d: "A cohort of about 30, run by Paradigm, a crypto and frontier-tech venture firm.", m: "N. California · Aug 2026", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
         { t: "Nanyang Blockchain Conference 2026", d: "Paper presentation, first author: “HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters.”", m: "Singapore · Aug 2026", href: "https://www.ntu.edu.sg/cctf/cctf-community/2026-nanyang-blockchain-conference", gallery: GALLERY.nbc },
         { t: "Y Combinator Startup School 2026", d: "Selected to attend.", m: "San Francisco · Jul 2026", href: "https://www.startupschool.org/", gallery: GALLERY.yc },
         { t: "Dempsey Startup Competition 2026", d: "Advanced to the Investment Round.", m: "Pacific NW · May 2026", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
@@ -199,7 +199,7 @@ const COPY: Record<
       items: [
         { t: "INFORMS 年会 2026", d: "海报展示：《When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts》。", m: "旧金山 · 2026.11", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "论文报告：《面向加密空投治理的以人为本决策支持：策略型猎手的可解释行为建模》。", m: "贝尔维尤 · 2026.10", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
-        { t: "Paradigm Fellowship 2026", d: "全球约 30 人入选。Paradigm 是专注加密和前沿科技的风投机构。", m: "北加州 · 2026.08", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
+        { t: "Paradigm Fellowship 2026", d: "这一届约 30 人。Paradigm 是专注加密和前沿科技的风投机构。", m: "北加州 · 2026.08", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
         { t: "南洋区块链大会 2026", d: "论文报告（第一作者）：《HasciDB：识别加密 Sybil 空投猎人的数据库》。", m: "新加坡 · 2026.08", href: "https://www.ntu.edu.sg/cctf/cctf-community/2026-nanyang-blockchain-conference", gallery: GALLERY.nbc },
         { t: "Y Combinator Startup School 2026", d: "入选。", m: "旧金山 · 2026.07", href: "https://www.startupschool.org/", gallery: GALLERY.yc },
         { t: "Dempsey 创业大赛 2026", d: "进入投资轮。", m: "太平洋西北 · 2026.05", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
