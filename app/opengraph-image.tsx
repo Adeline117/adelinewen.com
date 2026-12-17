@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Adeline Wen — Researcher & Builder";
+export const alt = "Adeline Wen";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,7 +25,7 @@ export default async function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 6, color: "#6b675f" }}>
-          <span>RESEARCHER · DEVELOPER</span>
+          <span>UNIVERSITY OF WASHINGTON</span>
           <span>SEATTLE · 2026</span>
         </div>
 
