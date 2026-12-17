@@ -81,7 +81,7 @@ const COPY: Record<
   }
 > = {
   en: {
-    nav: ["About", "Research", "Arena", "Honors", "Earlier", "Contact"],
+    nav: ["About", "Research", "Arena", "Events", "Earlier", "Contact"],
     colophon: "© 2026 Adeline Wen",
     heroSub: (
       <>
@@ -103,7 +103,7 @@ const COPY: Record<
       ],
     },
     honors: {
-      title: "Talks & Honors",
+      title: "Events",
       items: [
         { t: "INFORMS Annual Meeting 2026", d: "Poster presentation: “When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts.”", m: "San Francisco · Nov 2026", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "Paper presentation: “Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters.”", m: "Bellevue, WA · Oct 2026", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
@@ -173,7 +173,7 @@ const COPY: Record<
     },
   },
   zh: {
-    nav: ["关于", "研究", "Arena", "荣誉", "更早", "联系"],
+    nav: ["关于", "研究", "Arena", "活动", "更早", "联系"],
     colophon: "© 2026 Adeline Wen",
     heroSub: (
       <>
@@ -195,7 +195,7 @@ const COPY: Record<
       ],
     },
     honors: {
-      title: "演讲与荣誉",
+      title: "活动",
       items: [
         { t: "INFORMS 年会 2026", d: "海报展示：《When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts》。", m: "旧金山 · 2026.11", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "论文报告：《面向加密空投治理的以人为本决策支持：策略型猎手的可解释行为建模》。", m: "贝尔维尤 · 2026.10", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
@@ -594,7 +594,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         </div>
       </section>
 
-      {/* 04, Talks & Honors — one vertical timeline, newest first, grouped by year: the newest year
+      {/* 04, Events — one vertical timeline, newest first, grouped by year: the newest year
           open (up to HONOR_SHOW events, the rest folded), earlier years folded to one row each */}
       <section className="sec honors-sec" id="honors" data-i={3} ref={(el) => {
         secRefs.current[3] = el;
