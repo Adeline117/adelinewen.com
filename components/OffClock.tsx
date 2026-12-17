@@ -14,7 +14,7 @@ const L = {
     h: "Off the clock",
     // the two with something to show say it in the sentence; the rest are named lightly.
     // A number is the index of a mark in GLYPHS: chess, poker, skydiving, film
-    line: ["Pipa since childhood; I passed Level 10. ", [3, "Documentaries"], ", one of them past a million organic views on Douyin, China’s TikTok. Also ", [0, "chess"], ", ", [1, "poker"], " and ", [2, "skydiving"], "."],
+    line: ["Pipa since childhood. I passed Level 10. ", [3, "Documentaries"], ", one of them past a million organic views on Douyin, China’s TikTok. Also ", [0, "chess"], ", ", [1, "poker"], " and ", [2, "skydiving"], "."],
     cap: "Four strings, tuned A D E A. Sweep across them to pluck.",
     on: "Sound on",
     off: "Sound off",
