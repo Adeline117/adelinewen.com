@@ -12,6 +12,7 @@ import { flushSync } from "react-dom";
 
 type Lang = "en" | "zh";
 type Section = { label: string; title: ReactNode; lead: ReactNode; more: { text: string; href: string } };
+type Road = { phase: string; when: string; what: string; now?: boolean };
 type TL = { y: string; h: string; d: string; href?: string; bib?: string; links?: { text: string; href: string }[] };
 // gallery: the event's photographs, shown as a scrolling reel under the row.
 type Honor = { t: string; d: string; m: string; href?: string; gallery?: Shot[] };
@@ -74,7 +75,7 @@ const COPY: Record<
     about: Section & { resume: TL[] };
     honors: { label: string; title: ReactNode; items: Honor[] };
     research: Section & { tl: TL[] };
-    arena: Section;
+    arena: Section & { roadmap: { h: string; steps: Road[] }; vision: ReactNode };
     stage: { label: string; title: ReactNode; lead: string };
     contact: { label: string; title: ReactNode; lead: string; links: CLink[]; form: Form };
   }
@@ -152,6 +153,19 @@ const COPY: Record<
       lead: (
         <>
           Tennis has the ATP rankings and chess has Elo. Crypto trading moves hundreds of billions of dollars a day, yet no one could say who trades best: each exchange shows only its own traders. Arena (<a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer">arenafi.org</a>) puts 68,000+ traders from 44+ exchanges on one board, ranked by one public score.
+        </>
+      ),
+      roadmap: {
+        h: "Roadmap",
+        steps: [
+          { phase: "V1 · Discover", when: "Now", what: "Live leaderboard, trader claiming & verification, community cold start.", now: true },
+          { phase: "V2 · Prove", when: "6–18 mo", what: "A stable in-app currency, head-to-head battles, spectator betting, the first 12-week season." },
+          { phase: "V3 · Follow", when: "18–36 mo", what: "Copy-trading vaults, advanced bet types, institutional data API." },
+        ],
+      },
+      vision: (
+        <>
+          Traders compete hard, but trading has no world ranking, no official matches and no star traders the public can follow. Arena builds them in that order: <em>find the best traders, let them prove it in public, then let anyone follow them.</em>
         </>
       ),
       more: { text: "Visit arenafi.org ↗", href: "https://arenafi.org" },
@@ -266,6 +280,19 @@ const COPY: Record<
       lead: (
         <>
           网球有 ATP 排名，国际象棋有 Elo。加密交易每天成交数千亿美元，却一直没有办法判断谁交易得最好：各家交易所只展示自己的交易者。Arena（<a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer">arenafi.org</a>）把 44+ 家交易所的 68,000+ 名交易者放上同一张榜，用一个公开的评分排名。
+        </>
+      ),
+      roadmap: {
+        h: "路线图",
+        steps: [
+          { phase: "V1 · 发现", when: "现在", what: "排行榜上线、交易者认领与验证、社区冷启动。", now: true },
+          { phase: "V2 · 证明", when: "6–18 个月", what: "稳定的站内货币、1v1 对战、观众下注、第一个 12 周赛季。" },
+          { phase: "V3 · 跟随", when: "18–36 个月", what: "跟单金库、进阶下注、机构数据 API。" },
+        ],
+      },
+      vision: (
+        <>
+          交易者之间竞争很激烈，但交易没有世界排名，没有正式比赛，也没有大众能追随的明星交易者。Arena 按这个顺序来做：<em>先找出最强的人，再让他们公开比，最后让任何人都能跟。</em>
         </>
       ),
       more: { text: "访问 arenafi.org ↗", href: "https://arenafi.org" },
@@ -618,6 +645,22 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
           <div className="label">{t.arena.label}</div>
           <h2>{t.arena.title}</h2>
           <p className="lead">{t.arena.lead}</p>
+
+          {/* the plan in three phases, left to right; the dot marks the one under way */}
+          <div className="aroad">
+            <h3>{t.arena.roadmap.h}</h3>
+            <ol>
+              {t.arena.roadmap.steps.map((st) => (
+                <li key={st.phase} className={st.now ? "now" : undefined}>
+                  <span className="rw">{st.when}</span>
+                  <span className="rp">{st.phase}</span>
+                  <p>{st.what}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p className="arena-vision">{t.arena.vision}</p>
 
           <a className="more" href={t.arena.more.href} target="_blank" rel="noopener noreferrer">
             {t.arena.more.text}
