@@ -177,7 +177,7 @@ const COPY: Record<
           Earlier, on <em>stage</em>.
         </>
       ),
-      lead: "Before research, I grew up holding a microphone: performing on CCTV-14, hosting the Hubei Children’s Spring Festival Gala four years running, reciting on Hubei TV’s Voice of Kids, and acting in one film. Some recitation and speech awards came along the way.",
+      lead: "Before research, I grew up holding a microphone: performing on CCTV-14, hosting the Hubei Children’s Spring Festival Gala four years running, reciting on Hubei TV’s Voice of Kids, and acting in one film. Along the way came sixty-odd recitation, speech and hosting awards, thirty-some of them national or international.",
     },
     contact: {
       label: "06 · Contact",
@@ -304,7 +304,7 @@ const COPY: Record<
           更早以前，在<em>舞台</em>上
         </>
       ),
-      lead: "做研究之前，我是拿着话筒长大的：在 CCTV-14 少儿频道演出过，连续四年主持湖北少儿春晚，上过湖北卫视《童声朗朗》，也演过一部电影。朗诵、演讲和主持也拿过一些奖。",
+      lead: "做研究之前，我是拿着话筒长大的：在 CCTV-14 少儿频道演出过，连续四年主持湖北少儿春晚，上过湖北卫视《童声朗朗》，也演过一部电影。一路下来拿过六十多个朗诵、演讲和主持奖项，其中三十多个是全国或国际级的。",
     },
     contact: {
       label: "06 · 联系",
