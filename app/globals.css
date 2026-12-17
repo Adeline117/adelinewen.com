@@ -188,13 +188,14 @@ nav .links button.active::after { transform: scaleX(1); }
 .cover { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .cover h1 { display: flex; flex-direction: column; font-weight: 330; line-height: 0.86; letter-spacing: -0.035em; }
 /* line-mask reveal: each giant line rises out of an overflow-hidden slot */
-.mline { display: block; overflow: hidden; padding-bottom: 0.06em; }
+/* the italic A overhangs its box: room on the left so the reveal mask doesn't crop it, pulled back so the text stays put */
+.mline { display: block; overflow: hidden; padding-bottom: 0.06em; padding-left: 0.12em; margin-left: -0.12em; }
 .minner { display: inline-block; transform: translateY(115%); animation: lineUp var(--dur-draw) var(--ease) 0.12s forwards; }
 @keyframes lineUp { to { transform: translateY(0); } }
 .l1 { font-size: clamp(76px, 15.5vw, 236px); }
 .l2w { align-self: flex-end; margin-right: 0; }
 .l2 { font-size: clamp(76px, 15.5vw, 236px); animation-delay: 0.26s; }
-.l2 em { font-style: italic; }
+.l1 em, .l2 em { font-style: italic; }
 .namewrap { position: relative; }
 /* standfirst: a narrow measure hanging under the offset second line */
 .hero .sub { align-self: flex-end; max-width: 36ch; margin: clamp(18px, 3.6vh, 40px) 0 0 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65; color: var(--text); opacity: 0; animation: heroIn var(--dur) var(--ease) 0.52s forwards; }

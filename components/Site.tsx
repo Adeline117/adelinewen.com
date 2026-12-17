@@ -485,7 +485,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         <div className="cover">
           <div className="namewrap">
             <h1>
-              <span className="mline"><span className="minner l1">Adeline</span></span>
+              <span className="mline"><span className="minner l1"><em>Adeline</em></span></span>
               <span className="mline l2w">
                 <span className="minner l2">
                   <em>Wen</em>
