@@ -11,7 +11,7 @@ import { GALLERY, type Shot } from "./gallery";
 import { flushSync } from "react-dom";
 
 type Lang = "en" | "zh";
-type Section = { label: string; title: ReactNode; lead: ReactNode; more: { text: string; href: string } };
+type Section = { title: ReactNode; lead: ReactNode; more: { text: string; href: string } };
 type Road = { phase: string; when: string; what: string; now?: boolean };
 type TL = { y: string; h: string; d: string; href?: string; bib?: string; links?: { text: string; href: string }[] };
 // gallery: the event's photographs, shown as a scrolling reel under the row.
@@ -73,11 +73,11 @@ const COPY: Record<
     heroCta: string;
     colophon: string;
     about: Section & { resume: TL[] };
-    honors: { label: string; title: ReactNode; items: Honor[] };
+    honors: { title: ReactNode; items: Honor[] };
     research: Section & { tl: TL[] };
     arena: Section & { roadmap: { h: string; steps: Road[] } };
-    stage: { label: string; title: ReactNode; lead: string };
-    contact: { label: string; title: ReactNode; lead: string; links: CLink[]; form: Form };
+    stage: { title: ReactNode; lead: string };
+    contact: { title: ReactNode; lead: string; links: CLink[]; form: Form };
   }
 > = {
   en: {
@@ -91,12 +91,7 @@ const COPY: Record<
     heroHint: "Scroll ↓",
     heroCta: "Get in touch",
     about: {
-      label: "01 · About",
-      title: (
-        <>
-          A bit <em>about me</em>.
-        </>
-      ),
+      title: "About",
       lead:
         "I’m Adeline (she/her), an Economics undergrad at the University of Washington. I study how crypto markets and decentralized systems behave in practice, mostly by building the tools I need to measure them.",
       more: { text: "Connect on LinkedIn ↗", href: "https://www.linkedin.com/in/adeline1107" },
@@ -108,12 +103,7 @@ const COPY: Record<
       ],
     },
     honors: {
-      label: "04 · Talks & Honors",
-      title: (
-        <>
-          Talks &amp; <em>honors</em>.
-        </>
-      ),
+      title: "Talks and Honors",
       items: [
         { t: "INFORMS Annual Meeting 2026", d: "Poster presentation: “When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts.”", m: "San Francisco · Nov 2026", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "Paper presentation: “Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters.”", m: "Bellevue, WA · Oct 2026", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
@@ -124,12 +114,7 @@ const COPY: Record<
       ],
     },
     research: {
-      label: "02 · Research",
-      title: (
-        <>
-          Papers &amp; <em>research</em>.
-        </>
-      ),
+      title: "Research",
       lead: (
         <>
           At the <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">UW CAIS Lab</a> (Collective, AI, and Interactive Systems) with <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Prof. Wei Cai</a>, I work on blockchain and decentralized AI. My main project is airdrop Sybil detection: catching one person who fakes thousands of wallets to farm token giveaways. I also co-author work on interpretable on⁠-⁠chain governance, and work on privacy attacks against synthetic data and on the credibility of civic information.
@@ -144,12 +129,7 @@ const COPY: Record<
       ],
     },
     arena: {
-      label: "03 · Arena",
-      title: (
-        <>
-          Crypto’s <em>world ranking</em>.
-        </>
-      ),
+      title: "Arena",
       lead: (
         <>
           Tennis has the ATP rankings and chess has Elo. Crypto trading moves hundreds of billions of dollars a day, yet no one could say who trades best: each exchange shows only its own traders. Arena (<a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer">arenafi.org</a>) puts 68,000+ traders from 44+ exchanges on one board, ranked by one public score.
@@ -166,21 +146,11 @@ const COPY: Record<
       more: { text: "Visit arenafi.org ↗", href: "https://arenafi.org" },
     },
     stage: {
-      label: "05 · Earlier",
-      title: (
-        <>
-          Earlier, on <em>stage</em>.
-        </>
-      ),
+      title: "Earlier",
       lead: "Before research, I grew up holding a microphone: performing on CCTV-14, hosting the Hubei Children’s Spring Festival Gala four years running, reciting on Hubei TV’s Voice of Kids, and acting in one film. Along the way came more than sixty recitation, speech and hosting awards, many at national and international competitions.",
     },
     contact: {
-      label: "06 · Contact",
-      title: (
-        <>
-          Let’s <em>talk</em>.
-        </>
-      ),
+      title: "Contact",
       lead: "Based in Seattle. I’m open to research positions and to building products with others.",
       links: [
         { label: "Email", val: "ywen8@uw.edu ↗", href: "mailto:ywen8@uw.edu" },
@@ -213,12 +183,7 @@ const COPY: Record<
     heroHint: "滚动 ↓",
     heroCta: "联系我",
     about: {
-      label: "01 · 关于",
-      title: (
-        <>
-          关于<em>我</em>
-        </>
-      ),
+      title: "关于",
       lead:
         "我是 Adeline，华盛顿大学经济学本科生。我研究加密市场和去中心化系统在现实中怎么运转，大多靠自己写工具来测量。",
       more: { text: "在 LinkedIn 联系 ↗", href: "https://www.linkedin.com/in/adeline1107" },
@@ -230,12 +195,7 @@ const COPY: Record<
       ],
     },
     honors: {
-      label: "04 · 演讲与荣誉",
-      title: (
-        <>
-          演讲与<em>荣誉</em>
-        </>
-      ),
+      title: "演讲与荣誉",
       items: [
         { t: "INFORMS 年会 2026", d: "海报展示：《When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts》。", m: "旧金山 · 2026.11", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "论文报告：《面向加密空投治理的以人为本决策支持：策略型猎手的可解释行为建模》。", m: "贝尔维尤 · 2026.10", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
@@ -246,12 +206,7 @@ const COPY: Record<
       ],
     },
     research: {
-      label: "02 · 研究",
-      title: (
-        <>
-          论文与<em>研究</em>
-        </>
-      ),
+      title: "研究",
       lead: (
         <>
           我在<a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">华盛顿大学 CAIS 实验室</a>（Collective, AI, and Interactive Systems）跟随 <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Wei Cai 教授</a>做区块链和去中心化 AI 研究。主要方向是空投 Sybil 检测，也就是找出一个人伪造成千上万个钱包来套取代币空投；另外参与可解释的链上治理、合成数据的隐私攻击，以及公共信息可信度研究。
@@ -266,12 +221,7 @@ const COPY: Record<
       ],
     },
     arena: {
-      label: "03 · Arena",
-      title: (
-        <>
-          加密交易的<em>世界排名</em>
-        </>
-      ),
+      title: "Arena",
       lead: (
         <>
           网球有 ATP 排名，国际象棋有 Elo。加密交易每天成交数千亿美元，却一直没有办法判断谁交易得最好：各家交易所只展示自己的交易者。Arena（<a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer">arenafi.org</a>）把 44+ 家交易所的 68,000+ 名交易者放上同一张榜，用一个公开的评分排名。
@@ -288,21 +238,11 @@ const COPY: Record<
       more: { text: "访问 arenafi.org ↗", href: "https://arenafi.org" },
     },
     stage: {
-      label: "05 · 更早",
-      title: (
-        <>
-          更早以前，在<em>舞台</em>上
-        </>
-      ),
+      title: "更早",
       lead: "做研究之前，我是拿着话筒长大的：在 CCTV-14 少儿频道演出过，连续四年主持湖北少儿春晚，上过湖北卫视《童声朗朗》，也演过一部电影。一路下来拿过六十多个朗诵、演讲和主持奖项，很多来自全国和国际比赛。",
     },
     contact: {
-      label: "06 · 联系",
-      title: (
-        <>
-          聊聊<em>吧</em>
-        </>
-      ),
+      title: "联系",
       lead: "人在西雅图，欢迎研究职位和一起做产品的机会。",
       links: [
         { label: "邮箱", val: "ywen8@uw.edu ↗", href: "mailto:ywen8@uw.edu" },
@@ -485,7 +425,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
       }}>
       <div className="inner">
         <div className="left">
-          <div className="label">{sec.label}</div>
           <h2>{sec.title}</h2>
           <p className="lead">{sec.lead}</p>
           {leftExtra}
@@ -516,7 +455,7 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         >
           <span className="logo-name">Adeline Wen</span>
           <span className="logo-sec" aria-hidden="true">
-            {String(Math.max(active, 0) + 1).padStart(2, "0")} · {t.nav[Math.max(active, 0)]}
+            {t.nav[Math.max(active, 0)]}
           </span>
         </button>
         <div className="navright">
@@ -632,7 +571,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         secRefs.current[2] = el;
       }}>
         <div className="arena-wrap">
-          <div className="label">{t.arena.label}</div>
           <h2>{t.arena.title}</h2>
           <p className="lead">{t.arena.lead}</p>
 
@@ -662,7 +600,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
         secRefs.current[3] = el;
       }}>
         <div className="honors-inner">
-          <div className="label">{t.honors.label}</div>
           <h2>{t.honors.title}</h2>
           <div className="honors-wrap">
             {honorYears(t.honors.items).map((g, gi) => {
@@ -712,7 +649,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
       }}>
         <div className="inner">
           <div className="left">
-            <div className="label">{t.stage.label}</div>
             <h2>{t.stage.title}</h2>
             <p className="lead">{t.stage.lead}</p>
           </div>
@@ -731,7 +667,6 @@ export default function Site({ routeLang }: { routeLang?: Lang }) {
       }}>
         <div className="inner">
           <div className="left">
-            <div className="label">{t.contact.label}</div>
             <h2>{t.contact.title}</h2>
             <p className="lead">{t.contact.lead}</p>
             <form className="cform" onSubmit={submit}>
