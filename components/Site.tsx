@@ -147,7 +147,7 @@ const COPY: Record<
     },
     stage: {
       title: "Earlier",
-      lead: "I grew up performing. I was on CCTV-14, hosted the Hubei Children’s Spring Festival Gala four years in a row, recited on Hubei TV’s Voice of Kids, and acted in one film. I won more than sixty recitation, speech and hosting awards, many at national and international competitions.",
+      lead: "I grew up performing. I appeared on several provincial and national children’s TV programs, including CCTV-14. I hosted the Hubei Children’s Spring Festival Gala four years in a row, along with several programs on Hubei TV, and acted in a feature film released in theaters. I won more than sixty recitation, speech and hosting awards, many at national and international competitions.",
     },
     contact: {
       title: "Contact",
@@ -239,7 +239,7 @@ const COPY: Record<
     },
     stage: {
       title: "更早",
-      lead: "我从小就在舞台上表演。上过 CCTV-14 少儿频道，连续四年主持湖北少儿春晚，在湖北卫视《童声朗朗》朗诵过，也演过一部电影。拿过六十多个朗诵、演讲和主持奖项，很多来自全国和国际比赛。",
+      lead: "我从小就在舞台上表演。参加过多个省级和国家级少儿电视节目，包括 CCTV-14 少儿频道。连续四年主持湖北少儿春晚，也主持过湖北卫视的多个节目，还演过一部院线上映的电影。拿过六十多个朗诵、演讲和主持奖项，不少来自全国和国际比赛。",
     },
     contact: {
       title: "联系",
