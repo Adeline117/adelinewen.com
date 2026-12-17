@@ -165,7 +165,7 @@ const COPY: Record<
       },
       vision: (
         <>
-          Traders compete hard, but trading has no world ranking, no official matches and no star traders the public can follow. Arena builds them in that order: <em>find the best traders, let them prove it in public, then let anyone follow them.</em>
+          Every sport has its champions; trading has only screenshots of profits. Arena makes it a sport in three steps: <em>a ranking anyone can check, seasons where the best prove it head to head, then a way for anyone to follow them.</em>
         </>
       ),
       more: { text: "Visit arenafi.org ↗", href: "https://arenafi.org" },
@@ -292,7 +292,7 @@ const COPY: Record<
       },
       vision: (
         <>
-          交易者之间竞争很激烈，但交易没有世界排名，没有正式比赛，也没有大众能追随的明星交易者。Arena 按这个顺序来做：<em>先找出最强的人，再让他们公开比，最后让任何人都能跟。</em>
+          每项运动都有自己的冠军，交易却只有晒出来的收益截图。Arena 分三步把它变成一项运动：<em>先有一张谁都能查的排名，再有让高手正面对决的赛季，最后让任何人都能跟上最强的人。</em>
         </>
       ),
       more: { text: "访问 arenafi.org ↗", href: "https://arenafi.org" },
