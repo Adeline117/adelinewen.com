@@ -227,22 +227,18 @@ nav .links button.active::after { transform: scaleX(1); }
 /* zig-zag spreads: reversed sections read right-to-left */
 /* crisp fade + rise reveal (no blur — Swiss wants sharp edges);
    list items enter one by one — choreography, not a block fade */
-.sec .label, .sec .lead, .sec .more, .sec .tl li, .sec .clinks a, .sec .honors-wrap, .sec .portrait {
+.sec .lead, .sec .more, .sec .tl li, .sec .clinks a, .sec .honors-wrap, .sec .portrait {
   opacity: 0; transform: translateY(26px);
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.sec.on .label, .sec.on .lead, .sec.on .more, .sec.on .tl li, .sec.on .clinks a, .sec.on .honors-wrap, .sec.on .portrait { opacity: 1; transform: none; }
+.sec.on .lead, .sec.on .more, .sec.on .tl li, .sec.on .clinks a, .sec.on .honors-wrap, .sec.on .portrait { opacity: 1; transform: none; }
 /* the big heading wipes up out of a mask (matches the cover's line reveal) */
 .sec h2 {
   opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(0.24em);
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), clip-path var(--dur) var(--ease);
 }
 .sec.on h2 { opacity: 1; clip-path: inset(0 0 -0.14em 0); transform: none; }
-/* the kicker bar draws itself in */
-.sec .label::before { transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease) var(--stagger); }
-.sec.on .label::before { transform: scaleX(1); }
 /* one 0.08s cascade step throughout — left column then list rows */
-.sec.on .label { transition-delay: 0s; }
 .sec.on h2 { transition-delay: var(--stagger); }
 .sec.on .lead { transition-delay: calc(2 * var(--stagger)); }
 .sec.on .honors-wrap { transition-delay: calc(3 * var(--stagger)); }
@@ -256,28 +252,25 @@ nav .links button.active::after { transform: scaleX(1); }
 .sec.on:not(.settled) .clinks a:nth-child(6) { transition-delay: calc(7 * var(--stagger)); }
 .sec.on .cv-link { transition-delay: calc(6 * var(--stagger)); }
 
-/* kicker: a short thick bar over the mono label — thick-vs-hairline contrast */
-.sec .label { font-family: var(--font-mono), monospace; font-size: var(--fs-label); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); margin-bottom: 24px; }
-.sec .label::before { content: ""; display: block; width: 52px; height: 3px; background: var(--ink); margin-bottom: 14px; }
+/* a short thick bar over each section heading: thick-vs-hairline contrast */
+.sec h2::before { content: ""; display: block; width: 52px; height: 3px; background: var(--ink); margin-bottom: 32px; }
 .sec h2 { font-weight: 330; font-size: clamp(46px, 7vw, 118px); line-height: 0.92; letter-spacing: -0.03em; }
-.sec h2 em { font-style: italic; }
 /* CJK has no italic convention — synthetic obliques distort hanzi. In the ZH
    locale the accent word carries weight instead of slant. (Cover stays Latin.) */
-:lang(zh) .sec h2 em { font-style: normal; font-weight: 500; }
 /* hanzi set tight: Latin display tracking crushes them, wide caps tracking spaces them into "关 于" */
 :lang(zh) .sec h2 { letter-spacing: 0; line-height: 1.12; }
 /* no lone character on a paragraph's last line, and no line opening on closing punctuation */
 :lang(zh) .sec .lead, :lang(zh) .tl li .dsc, :lang(zh) .honors .hd { line-break: strict; }
-:lang(zh) .label, :lang(zh) .cform label, :lang(zh) .cover-foot .hint, :lang(zh) .strip-cap { letter-spacing: 0.08em; }
+:lang(zh) .cform label, :lang(zh) .cover-foot .hint, :lang(zh) .strip-cap { letter-spacing: 0.08em; }
 /* break Chinese only at spaces and marked phrase boundaries (zero-width spaces in the copy), never inside a word like 支持 */
 :lang(zh) .hero .sub, :lang(zh) .tl .h { word-break: keep-all; overflow-wrap: anywhere; }
 .sec .lead { margin-top: 32px; max-width: 32em; font-size: clamp(16px, 1.5vw, 17px); line-height: 1.72; color: var(--text); }
 /* About: the portrait sits beside the intro, photo left and words right, top-aligned,
    in natural colour (a plate like every other photo); label, title and link span both */
 #about .left { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; align-content: start; }
-#about .left > .label, #about .left > h2, #about .left > .more { grid-column: 1 / -1; justify-self: start; }
-#about .left > .lead { grid-column: 2; grid-row: 3; }
-.sec .portrait { display: block; grid-column: 1; grid-row: 3; align-self: start; margin-top: 36px; width: 150px; aspect-ratio: 4 / 5; }
+#about .left > h2, #about .left > .more { grid-column: 1 / -1; justify-self: start; }
+#about .left > .lead { grid-column: 2; grid-row: 2; }
+.sec .portrait { display: block; grid-column: 1; grid-row: 2; align-self: start; margin-top: 36px; width: 150px; aspect-ratio: 4 / 5; }
 @media (max-width: 600px) { #about .left { grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; } .sec .portrait { width: 104px; margin-top: 30px; } }
 .sec .more { position: relative; margin-top: 40px; display: inline-flex; gap: 10px; font-family: var(--font-mono), monospace; font-size: var(--fs-label); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ulink); padding-bottom: 8px; }
 /* hover: an ink line grows left-to-right over the resting hairline */
@@ -669,10 +662,9 @@ body.dark .stage-sec .plate img { filter: saturate(0.62) sepia(0.08) brightness(
   .sec .inner { grid-template-columns: 1fr; gap: 32px; }
   /* show content immediately on mobile — the opacity scroll-reveal could
      leave sections invisible (and transitions janked touch scrolling) */
-  .sec .label, .sec h2, .sec .lead, .sec .more, .sec .tl li, .sec .clinks a, .sec .honors-wrap, .sec .wall-row, .sec .portrait {
+  .sec h2, .sec .lead, .sec .more, .sec .tl li, .sec .clinks a, .sec .honors-wrap, .sec .wall-row, .sec .portrait {
     opacity: 1 !important; transform: none !important; transition: none !important; clip-path: none !important;
   }
-  .sec .label::before { transform: none !important; }
   .sec .right { display: block; justify-self: stretch; max-width: 100%; }
   /* phones/tablets: the reel bleeds to the screen edge so the peek reads */
   .strip { --bleed: var(--gutter); margin-inline: calc(-1 * var(--bleed)); padding-inline: max(var(--bleed), env(safe-area-inset-left)) max(var(--bleed), env(safe-area-inset-right)); scroll-padding-inline: var(--bleed); border-radius: 0; --fade: var(--bleed); }
