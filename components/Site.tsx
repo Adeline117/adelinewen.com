@@ -165,7 +165,7 @@ const COPY: Record<
       },
       vision: (
         <>
-          Every sport has its champions; trading has only screenshots of profits. Arena makes it a sport in three steps: <em>a ranking anyone can check, seasons where the best prove it head to head, then a way for anyone to follow them.</em>
+          Traders compete every day, but no one keeps score. Arena starts by keeping it. <em>The matches come next.</em>
         </>
       ),
       more: { text: "Visit arenafi.org ↗", href: "https://arenafi.org" },
@@ -292,7 +292,7 @@ const COPY: Record<
       },
       vision: (
         <>
-          每项运动都有自己的冠军，交易却只有晒出来的收益截图。Arena 分三步把它变成一项运动：<em>先有一张谁都能查的排名，再有让高手正面对决的赛季，最后让任何人都能跟上最强的人。</em>
+          交易者其实每天都在比，只是一直没人记分。Arena 先把分记起来，<em>以后再办正式的比赛。</em>
         </>
       ),
       more: { text: "访问 arenafi.org ↗", href: "https://arenafi.org" },
