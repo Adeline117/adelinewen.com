@@ -94,7 +94,7 @@ const personLd = {
   "@type": "Person",
   name: "Adeline Wen",
   url: "https://adelinewen.com",
-  jobTitle: "Undergraduate Research Assistant, UW CAIs Lab",
+  jobTitle: "Research Assistant, UW CAIs Lab",
   description:
     "Economics undergraduate at the University of Washington, research assistant at the UW CAIs Lab working on airdrop Sybil detection (HasciDB), and independent developer of Arena (arenafi.org).",
   image: "https://adelinewen.com/photos/nbc/05.jpg",
