@@ -31,7 +31,7 @@ export default function NotFound() {
         className="tlink"
         style={{
           marginTop: 36,
-          fontFamily: "var(--font-mono), monospace",
+          fontFamily: "var(--font-mono), var(--zh-sans), monospace",
           fontSize: "var(--fs-label)",
           letterSpacing: "0.12em",
           textTransform: "uppercase",
