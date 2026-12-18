@@ -85,7 +85,7 @@ const COPY: Record<
     colophon: "© 2026 Adeline Wen",
     heroSub: (
       <>
-        Research assistant at the University of Washington <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer"><b>CAIS Lab</b></a>, and independent developer of <a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer"><b>arenafi.org</b></a>.
+        Research assistant at the University of Washington <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer"><b>CAIs Lab</b></a>, and independent developer of <a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer"><b>arenafi.org</b></a>.
       </>
     ),
     heroHint: "Scroll ↓",
@@ -96,7 +96,7 @@ const COPY: Record<
         "I’m Adeline (she/her), an Economics undergrad at the University of Washington. I study how crypto markets and decentralized systems behave in practice, mostly by building the tools I need to measure them.",
       more: { text: "Connect on LinkedIn ↗", href: "https://www.linkedin.com/in/adeline1107" },
       resume: [
-        { y: "Feb 2026 – Present", h: "Undergraduate Research Assistant · UW CAIS Lab", d: "Research under Prof. Wei Cai. Built hascidb.org and published multiple papers on blockchain and decentralized AI.", href: "https://sites.uw.edu/weicaics/members/" },
+        { y: "Feb 2026 – Present", h: "Undergraduate Research Assistant · UW CAIs Lab", d: "Research under Prof. Wei Cai. Built hascidb.org and published multiple papers on blockchain and decentralized AI.", href: "https://sites.uw.edu/weicaics/members/" },
         { y: "Dec 2025 – Present", h: "Independent Developer · Arena", d: "Solo-built arenafi.org.", href: "https://arenafi.org" },
         { y: "Apr – Aug 2026", h: "Analyst Intern\u00a0· Stably", d: "Research & growth at a stablecoin infrastructure company.", href: "https://www.stably.io/" },
         { y: "Sep 2025 – Jun 2029", h: "Bachelor of Economics · University of Washington", d: "Informatics minor · Dean’s List, three consecutive quarters (Spring – Autumn 2026).", href: "https://www.washington.edu/" },
@@ -105,7 +105,7 @@ const COPY: Record<
     honors: {
       title: "Events",
       items: [
-        { t: "Mary Gates Research Scholarship 2026", d: "A $5,000 University of Washington research scholarship from the Mary Gates Endowment, established by Bill and Melinda Gates. It supports my research at the CAIS Lab.", m: "Seattle · Dec 2026", href: "https://marygatesendowment.uw.edu/research/", gallery: GALLERY.marygates },
+        { t: "Mary Gates Research Scholarship 2026", d: "A $5,000 University of Washington research scholarship from the Mary Gates Endowment, established by Bill and Melinda Gates. It supports my research at the CAIs Lab.", m: "Seattle · Dec 2026", href: "https://marygatesendowment.uw.edu/research/", gallery: GALLERY.marygates },
         { t: "INFORMS Annual Meeting 2026", d: "Poster presentation: “When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts.”", m: "San Francisco · Nov 2026", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "Paper presentation: “Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters.”", m: "Bellevue, WA · Oct 2026", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
         { t: "Paradigm Fellowship 2026", d: "Paradigm, a crypto and frontier-tech venture firm, runs this fellowship. The 2026 cohort had about 30 fellows.", m: "N. California · Aug 2026", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
@@ -118,14 +118,14 @@ const COPY: Record<
       title: "Research",
       lead: (
         <>
-          At the <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">UW CAIS Lab</a> (Collective, AI, and Interactive Systems) with <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Prof. Wei Cai</a>, I work on blockchain and decentralized AI. My main project is airdrop Sybil detection: catching one person who fakes thousands of wallets to farm token giveaways. I also co-author work on interpretable on⁠-⁠chain governance, and work on privacy attacks against synthetic data and on the credibility of civic information.
+          At the <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">UW CAIs Lab</a> (Collective, AI, and Interactive Systems) with <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Prof. Wei Cai</a>, I work on blockchain and decentralized AI. My main project is airdrop Sybil detection: catching one person who fakes thousands of wallets to farm token giveaways. I also co-author work on interpretable on⁠-⁠chain governance, and work on privacy attacks against synthetic data and on the credibility of civic information.
         </>
       ),
       more: { text: "Explore HasciDB ↗", href: "https://hascidb.org" },
       tl: [
-        { y: "Presented · Nanyang Blockchain Conference 2026", h: "HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters", d: "First author. The largest open-source airdrop Sybil-detection database: 2.54 million addresses across 16 airdrops, 3.2× the biggest public list before it (LayerZero, about 800,000). With Wei Cai et al.", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc, links: [{ text: "CAIS Lab project page", href: "https://sites.uw.edu/weicaics/hascidb/" }] },
+        { y: "Presented · Nanyang Blockchain Conference 2026", h: "HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters", d: "First author. The largest open-source airdrop Sybil-detection database: 2.54 million addresses across 16 airdrops, 3.2× the biggest public list before it (LayerZero, about 800,000). With Wei Cai et al.", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc, links: [{ text: "CAIs Lab project page", href: "https://sites.uw.edu/weicaics/hascidb/" }] },
         { y: "Published · IEEE SMC 2026", h: "Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters", d: "Co-author. An extension of HasciDB toward interpretable, human-centered airdrop governance. With Wei Cai, Yan Bai et al.", href: "/papers/Zastrow2026-Airdrop-Governance-SMC.pdf", bib: BIB.smc, links: [{ text: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11788925" }, { text: "DOI", href: "https://doi.org/10.1109/SMC63593.2026.11788925" }] },
-        { y: "Project · UW CAIS Lab", h: "Source-Free Membership Inference on Differentially Private Synthetic Data", d: "A black-box membership-inference attack that needs only the released DP synthetic table and public data, not the generator. On MST and PrivBayes it does about as well as white-box attacks, which can see the generator. Project member, with Wei Cai.", href: "https://sites.uw.edu/weicaics/source-free-membership-inference-on-differentially-private-synthetic-data/" },
+        { y: "Project · UW CAIs Lab", h: "Source-Free Membership Inference on Differentially Private Synthetic Data", d: "A black-box membership-inference attack that needs only the released DP synthetic table and public data, not the generator. On MST and PrivBayes it does about as well as white-box attacks, which can see the generator. Project member, with Wei Cai.", href: "https://sites.uw.edu/weicaics/source-free-membership-inference-on-differentially-private-synthetic-data/" },
         { y: "Funded project · UW Tacoma Founders Endowment 2026", h: "CivicTrust: AI-Driven Civic Information Credibility Analysis for Equitable Civic Participation in Tacoma’s Multilingual Communities", d: "Scores the credibility of civic information on community social media, using graph anomaly detection and NLP to flag bot amplification, coordinated inauthentic behavior and claims that contradict official sources. Project member, with Wei Cai and Shutong Qu.", href: "https://sites.uw.edu/weicaics/civictrust/" },
       ],
     },
@@ -178,7 +178,7 @@ const COPY: Record<
     colophon: "© 2026 Adeline Wen",
     heroSub: (
       <>
-        华盛顿大学 <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer"><b>CAIS 实验室</b></a>研究助理，<a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer"><b>arenafi.org</b></a> 独立开发者。
+        华盛顿大学 <a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer"><b>CAIs 实验室</b></a>研究助理，<a className="tlink" href="https://arenafi.org" target="_blank" rel="noopener noreferrer"><b>arenafi.org</b></a> 独立开发者。
       </>
     ),
     heroHint: "滚动 ↓",
@@ -189,7 +189,7 @@ const COPY: Record<
         "我是 Adeline，华盛顿大学经济学本科生。我研究加密市场和去中心化系统在现实中怎么运转，大多靠自己写工具来测量。",
       more: { text: "在 LinkedIn 联系 ↗", href: "https://www.linkedin.com/in/adeline1107" },
       resume: [
-        { y: "2026.02 – 至今", h: "本科研究助理 · UW CAIS 实验室", d: "导师 Wei Cai 教授。搭建了 hascidb.org，发表了多篇区块链与去中心化 AI 相关论文。", href: "https://sites.uw.edu/weicaics/members/" },
+        { y: "2026.02 – 至今", h: "本科研究助理 · UW CAIs 实验室", d: "导师 Wei Cai 教授。搭建了 hascidb.org，发表了多篇区块链与去中心化 AI 相关论文。", href: "https://sites.uw.edu/weicaics/members/" },
         { y: "2025.12 – 至今", h: "独立开发 · Arena", d: "一个人做了 arenafi.org。", href: "https://arenafi.org" },
         { y: "2026.04 – 2026.08", h: "分析师实习 · Stably", d: "在一家稳定币基础设施公司做研究和增长。", href: "https://www.stably.io/" },
         { y: "2025.09 – 2029.06", h: "经济学学士 · 华盛顿大学", d: "辅修信息学 · 连续三个学季入选院长名单（2026 春至秋）。", href: "https://www.washington.edu/" },
@@ -198,7 +198,7 @@ const COPY: Record<
     honors: {
       title: "活动",
       items: [
-        { t: "Mary Gates 研究奖学金 2026", d: "华盛顿大学研究奖学金，5,000 美元，来自比尔和梅琳达·盖茨设立的 Mary Gates 基金，资助我在 CAIS 实验室的研究。", m: "西雅图 · 2026.12", href: "https://marygatesendowment.uw.edu/research/", gallery: GALLERY.marygates },
+        { t: "Mary Gates 研究奖学金 2026", d: "华盛顿大学研究奖学金，5,000 美元，来自比尔和梅琳达·盖茨设立的 Mary Gates 基金，资助我在 CAIs 实验室的研究。", m: "西雅图 · 2026.12", href: "https://marygatesendowment.uw.edu/research/", gallery: GALLERY.marygates },
         { t: "INFORMS 年会 2026", d: "海报展示：《When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts》。", m: "旧金山 · 2026.11", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "论文报告：《面向加密空投治理的以人为本决策支持：策略型猎手的可解释行为建模》。", m: "贝尔维尤 · 2026.10", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
         { t: "Paradigm Fellowship 2026", d: "这个 fellowship 由专注加密和前沿科技的风投机构 Paradigm 举办，2026 届共约 30 人。", m: "北加州 · 2026.08", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
@@ -211,14 +211,14 @@ const COPY: Record<
       title: "研究",
       lead: (
         <>
-          我在<a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">华盛顿大学 CAIS 实验室</a>（Collective, AI, and Interactive Systems）跟随 <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Wei Cai 教授</a>做区块链和去中心化 AI 研究。主要方向是空投 Sybil 检测，也就是找出一个人伪造成千上万个钱包来套取代币空投；另外参与可解释的链上治理、合成数据的隐私攻击，以及公共信息可信度研究。
+          我在<a className="tlink" href="https://sites.uw.edu/weicaics/" target="_blank" rel="noopener noreferrer">华盛顿大学 CAIs 实验室</a>（Collective, AI, and Interactive Systems）跟随 <a className="tlink" href="https://faculty.washington.edu/weicaics/" target="_blank" rel="noopener noreferrer">Wei Cai 教授</a>做区块链和去中心化 AI 研究。主要方向是空投 Sybil 检测，也就是找出一个人伪造成千上万个钱包来套取代币空投；另外参与可解释的链上治理、合成数据的隐私攻击，以及公共信息可信度研究。
         </>
       ),
       more: { text: "查看 HasciDB ↗", href: "https://hascidb.org" },
       tl: [
-        { y: "已报告 · 南洋区块链大会 2026", h: "HasciDB：识别加密 Sybil 空投猎人的数据库", d: "第一作者。目前最大的开源空投 Sybil 检测数据库：覆盖 16 个空投的 254 万个地址，是此前最大的公开名单（LayerZero，约 80 万个）的 3.2 倍。与 Wei Cai 教授等合作。", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc, links: [{ text: "CAIS 实验室项目页", href: "https://sites.uw.edu/weicaics/hascidb/" }] },
+        { y: "已报告 · 南洋区块链大会 2026", h: "HasciDB：识别加密 Sybil 空投猎人的数据库", d: "第一作者。目前最大的开源空投 Sybil 检测数据库：覆盖 16 个空投的 254 万个地址，是此前最大的公开名单（LayerZero，约 80 万个）的 3.2 倍。与 Wei Cai 教授等合作。", href: "/papers/Wen2026-HasciDB-NBC.pdf", bib: BIB.nbc, links: [{ text: "CAIs 实验室项目页", href: "https://sites.uw.edu/weicaics/hascidb/" }] },
         { y: "已发表 · IEEE SMC 2026", h: "面向加密空投治理的\u200b以人为本决策支持：\u200b策略型猎手的\u200b可解释行为建模", d: "合作者。HasciDB 的延伸工作，面向可解释、以人为本的空投治理。与 Wei Cai 教授、Yan Bai 教授等合作。", href: "/papers/Zastrow2026-Airdrop-Governance-SMC.pdf", bib: BIB.smc, links: [{ text: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11788925" }, { text: "DOI", href: "https://doi.org/10.1109/SMC63593.2026.11788925" }] },
-        { y: "项目 · UW CAIS 实验室", h: "差分隐私合成数据上的\u200b无源成员推断", d: "一种黑盒成员推断攻击：只用公开发布的差分隐私合成数据表和公开参考数据，不需要生成器本身。在 MST 和 PrivBayes 上，它的效果和能看到生成器的白盒攻击差不多。项目成员，与 Wei Cai 教授合作。", href: "https://sites.uw.edu/weicaics/source-free-membership-inference-on-differentially-private-synthetic-data/" },
+        { y: "项目 · UW CAIs 实验室", h: "差分隐私合成数据上的\u200b无源成员推断", d: "一种黑盒成员推断攻击：只用公开发布的差分隐私合成数据表和公开参考数据，不需要生成器本身。在 MST 和 PrivBayes 上，它的效果和能看到生成器的白盒攻击差不多。项目成员，与 Wei Cai 教授合作。", href: "https://sites.uw.edu/weicaics/source-free-membership-inference-on-differentially-private-synthetic-data/" },
         { y: "资助项目 · UW Tacoma Founders Endowment 2026", h: "CivicTrust：AI 驱动的公共信息可信度分析，\u200b助力塔科马多语种社区\u200b公平参与公共事务", d: "评估社区社交媒体上公共信息的可信度，用图异常检测和自然语言处理识别机器人放大、协同造假，以及与官方来源相悖的说法。项目成员，与 Wei Cai 教授、Shutong Qu 合作。", href: "https://sites.uw.edu/weicaics/civictrust/" },
       ],
     },
