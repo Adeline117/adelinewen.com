@@ -99,7 +99,7 @@ const COPY: Record<
         { y: "Feb 2026 – Present", h: "Undergraduate Research Assistant · UW CAIS Lab", d: "Research under Prof. Wei Cai. Built hascidb.org and published multiple papers on blockchain and decentralized AI.", href: "https://sites.uw.edu/weicaics/members/" },
         { y: "Dec 2025 – Present", h: "Independent Developer · Arena", d: "Solo-built arenafi.org.", href: "https://arenafi.org" },
         { y: "Apr – Aug 2026", h: "Analyst Intern\u00a0· Stably", d: "Research & growth at a stablecoin infrastructure company.", href: "https://www.stably.io/" },
-        { y: "2025 – 2029", h: "Bachelor of Economics · University of Washington", d: "Informatics minor · Dean’s List.", href: "https://www.washington.edu/" },
+        { y: "Sep 2025 – Jun 2029", h: "Bachelor of Economics · University of Washington", d: "Informatics minor · Dean’s List.", href: "https://www.washington.edu/" },
       ],
     },
     honors: {
@@ -192,7 +192,7 @@ const COPY: Record<
         { y: "2026.02 – 至今", h: "本科研究助理 · UW CAIS 实验室", d: "导师 Wei Cai 教授。搭建了 hascidb.org，发表了多篇区块链与去中心化 AI 相关论文。", href: "https://sites.uw.edu/weicaics/members/" },
         { y: "2025.12 – 至今", h: "独立开发 · Arena", d: "一个人做了 arenafi.org。", href: "https://arenafi.org" },
         { y: "2026.04 – 2026.08", h: "分析师实习 · Stably", d: "在一家稳定币基础设施公司做研究和增长。", href: "https://www.stably.io/" },
-        { y: "2025 – 2029", h: "经济学学士 · 华盛顿大学", d: "辅修信息学 · 院长名单。", href: "https://www.washington.edu/" },
+        { y: "2025.09 – 2029.06", h: "经济学学士 · 华盛顿大学", d: "辅修信息学 · 院长名单。", href: "https://www.washington.edu/" },
       ],
     },
     honors: {
