@@ -105,7 +105,7 @@ const COPY: Record<
     honors: {
       title: "Events",
       items: [
-        { t: "Mary Gates Research Scholarship 2026", d: "A $5,000 University of Washington research scholarship from the Mary Gates Endowment, established by Bill and Melinda Gates. It supports my research at the CAIS Lab.", m: "Seattle · Dec 2026", href: "https://marygatesendowment.uw.edu/research/" },
+        { t: "Mary Gates Research Scholarship 2026", d: "A $5,000 University of Washington research scholarship from the Mary Gates Endowment, established by Bill and Melinda Gates. It supports my research at the CAIS Lab.", m: "Seattle · Dec 2026", href: "https://marygatesendowment.uw.edu/research/", gallery: GALLERY.marygates },
         { t: "INFORMS Annual Meeting 2026", d: "Poster presentation: “When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts.”", m: "San Francisco · Nov 2026", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "Paper presentation: “Human-Centered Decision Support for Crypto Airdrop Governance: Interpretable Behavioral Modeling of Strategic Hunters.”", m: "Bellevue, WA · Oct 2026", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
         { t: "Paradigm Fellowship 2026", d: "A cohort of about 30, run by Paradigm, a crypto and frontier-tech venture firm.", m: "N. California · Aug 2026", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
@@ -198,7 +198,7 @@ const COPY: Record<
     honors: {
       title: "活动",
       items: [
-        { t: "Mary Gates 研究奖学金 2026", d: "华盛顿大学研究奖学金，5,000 美元，来自比尔和梅琳达·盖茨设立的 Mary Gates 基金，资助我在 CAIS 实验室的研究。", m: "西雅图 · 2026.12", href: "https://marygatesendowment.uw.edu/research/" },
+        { t: "Mary Gates 研究奖学金 2026", d: "华盛顿大学研究奖学金，5,000 美元，来自比尔和梅琳达·盖茨设立的 Mary Gates 基金，资助我在 CAIS 实验室的研究。", m: "西雅图 · 2026.12", href: "https://marygatesendowment.uw.edu/research/", gallery: GALLERY.marygates },
         { t: "INFORMS 年会 2026", d: "海报展示：《When AI Learns to Hide: Upper and Lower Bounds on Behavioral Identification of Automated Accounts》。", m: "旧金山 · 2026.11", href: "https://meetings.informs.org/wordpress/annual/", gallery: GALLERY.informs },
         { t: "IEEE SMC 2026", d: "论文报告：《面向加密空投治理的以人为本决策支持：策略型猎手的可解释行为建模》。", m: "贝尔维尤 · 2026.10", href: "https://www.ieeesmc.org/events/ieee-international-conference-on-systems-man-and-cybernetics/", gallery: GALLERY.smc },
         { t: "Paradigm Fellowship 2026", d: "这一届约 30 人。Paradigm 是专注加密和前沿科技的风投机构。", m: "北加州 · 2026.08", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },

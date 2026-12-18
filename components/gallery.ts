@@ -5,6 +5,9 @@
 export type Shot = { src: string; w: number; h: number; live?: string; alt: [string, string] };
 
 export const GALLERY = {
+  marygates: [
+    { src: "/photos/marygates/01.jpg", w: 521, h: 720, alt: ["The email awarding Adeline a Mary Gates Research Scholarship", "通知 Adeline 获得 Mary Gates 研究奖学金的邮件"] },
+  ],
   informs: [
     { src: "/photos/informs/05.jpg", w: 958, h: 720, alt: ["Adeline walking through her poster", "Adeline 在海报前讲解"] },
     { src: "/photos/informs/02.jpg", w: 540, h: 720, live: "/photos/informs/02.mp4", alt: ["The INFORMS sign in the convention hall", "会场里的 INFORMS 标志"] },
