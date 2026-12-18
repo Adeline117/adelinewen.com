@@ -53,7 +53,7 @@ export const GALLERY = {
     { src: "/photos/yc/02.jpg", w: 540, h: 720, alt: ["The arena screen: “Jensen Huang, Founder & CEO, NVIDIA”", "场馆大屏：“Jensen Huang, Founder & CEO, NVIDIA”"] },
     { src: "/photos/yc/03.jpg", w: 540, h: 720, live: "/photos/yc/03.mp4", alt: ["Jensen Huang in conversation on stage", "黄仁勋在台上对谈"] },
     { src: "/photos/yc/04.jpg", w: 540, h: 720, live: "/photos/yc/04.mp4", alt: ["Jensen Huang on the big screen", "大屏上的黄仁勋"] },
-    { src: "/photos/yc/05.jpg", w: 540, h: 720, live: "/photos/yc/05.mp4", alt: ["A fireside chat on the big screen above the stage", "舞台上方大屏里的炉边对谈"] },
+    { src: "/photos/yc/05.jpg", w: 540, h: 720, live: "/photos/yc/05.mp4", alt: ["Sam Altman’s fireside chat on the big screen above the stage", "舞台上方大屏里 Sam Altman 的炉边对谈"] },
   ],
   dempsey: [
     { src: "/photos/dempsey/01.jpg", w: 1134, h: 720, alt: ["Adeline and a teammate at the Arena booth", "Adeline 和队友在 Arena 展位"] },
