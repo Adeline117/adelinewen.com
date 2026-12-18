@@ -56,7 +56,7 @@ export const GALLERY = {
     { src: "/photos/yc/05.jpg", w: 540, h: 720, live: "/photos/yc/05.mp4", alt: ["Sam Altman’s fireside chat on the big screen above the stage", "舞台上方大屏里 Sam Altman 的炉边对谈"] },
   ],
   dempsey: [
-    { src: "/photos/dempsey/01.jpg", w: 1134, h: 720, alt: ["Adeline and a teammate at the Arena booth", "Adeline 和队友在 Arena 展位"] },
+    { src: "/photos/dempsey/01.jpg", w: 1134, h: 720, alt: ["Adeline and her teammate Ella at the Arena booth", "Adeline 和队友 Ella 在 Arena 展位"] },
     { src: "/photos/dempsey/02.jpg", w: 1053, h: 720, alt: ["Adeline walking a visitor through the Arena one-pager", "Adeline 给来访者讲解 Arena 单页"] },
     { src: "/photos/dempsey/03.jpg", w: 960, h: 720, alt: ["Adeline talking with a visitor at the showcase", "Adeline 在展会上和来访者交流"] },
     { src: "/photos/dempsey/04.jpg", w: 557, h: 720, alt: ["The Arena poster: problem, solution, market and team", "Arena 海报：问题、方案、市场和团队"] },
