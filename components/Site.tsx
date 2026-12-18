@@ -99,7 +99,7 @@ const COPY: Record<
         { y: "Feb 2026 – Present", h: "Undergraduate Research Assistant · UW CAIs Lab", d: "Research under Prof. Wei Cai. Built hascidb.org and published multiple papers on blockchain and decentralized AI.", href: "https://sites.uw.edu/weicaics/members/" },
         { y: "Dec 2025 – Present", h: "Independent Developer · Arena", d: "Solo-built arenafi.org.", href: "https://arenafi.org" },
         { y: "Apr – Aug 2026", h: "Analyst Intern\u00a0· Stably", d: "Research & growth at a stablecoin infrastructure company.", href: "https://www.stably.io/" },
-        { y: "Sep 2025 – Jun 2029", h: "Bachelor of Economics · University of Washington", d: "Informatics minor · Dean’s List, three consecutive quarters (Spring – Autumn 2026).", href: "https://www.washington.edu/" },
+        { y: "Sep 2025 – Jun 2029", h: "B.A. in Economics · University of Washington", d: "Informatics minor · Dean’s List, three consecutive quarters (Spring – Autumn 2026).", href: "https://www.washington.edu/" },
       ],
     },
     honors: {
@@ -111,7 +111,7 @@ const COPY: Record<
         { t: "Paradigm Fellowship 2026", d: "Paradigm, a crypto and frontier-tech venture firm, runs this fellowship. The 2026 cohort had about 30 fellows.", m: "N. California · Aug 2026", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
         { t: "Nanyang Blockchain Conference 2026", d: "Paper presentation, first author: “HasciDB: A Database for Identifying Crypto Sybil Airdrop Hunters.”", m: "Singapore · Aug 2026", href: "https://www.ntu.edu.sg/cctf/cctf-community/2026-nanyang-blockchain-conference", gallery: GALLERY.nbc },
         { t: "Y Combinator Startup School 2026", d: "Selected to attend Y Combinator’s two-day conference for early-stage founders and students, held at Chase Center.", m: "San Francisco · Jul 2026", href: "https://www.startupschool.org/", gallery: GALLERY.yc },
-        { t: "Dempsey Startup Competition 2026", d: "Advanced to the Investment Round.", m: "Pacific NW · May 2026", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
+        { t: "Dempsey Startup Competition 2026", d: "Advanced to the Investment Round.", m: "Pacific NW · Apr 2026", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
       ],
     },
     research: {
@@ -192,7 +192,7 @@ const COPY: Record<
         { y: "2026.02 – 至今", h: "本科研究助理 · UW CAIs 实验室", d: "导师 Wei Cai 教授。搭建了 hascidb.org，发表了多篇区块链与去中心化 AI 相关论文。", href: "https://sites.uw.edu/weicaics/members/" },
         { y: "2025.12 – 至今", h: "独立开发 · Arena", d: "一个人做了 arenafi.org。", href: "https://arenafi.org" },
         { y: "2026.04 – 2026.08", h: "分析师实习 · Stably", d: "在一家稳定币基础设施公司做研究和增长。", href: "https://www.stably.io/" },
-        { y: "2025.09 – 2029.06", h: "经济学学士 · 华盛顿大学", d: "辅修信息学 · 连续三个学季入选院长名单（2026 春至秋）。", href: "https://www.washington.edu/" },
+        { y: "2025.09 – 2029.06", h: "经济学文学士 · 华盛顿大学", d: "辅修信息学 · 连续三个学季入选院长名单（2026 春至秋）。", href: "https://www.washington.edu/" },
       ],
     },
     honors: {
@@ -204,7 +204,7 @@ const COPY: Record<
         { t: "Paradigm Fellowship 2026", d: "这个 fellowship 由专注加密和前沿科技的风投机构 Paradigm 举办，2026 届共约 30 人。", m: "北加州 · 2026.08", href: "https://paradigm.xyz/fellowship-2026/", gallery: GALLERY.paradigm },
         { t: "南洋区块链大会 2026", d: "论文报告（第一作者）：《HasciDB：识别加密 Sybil 空投猎人的数据库》。", m: "新加坡 · 2026.08", href: "https://www.ntu.edu.sg/cctf/cctf-community/2026-nanyang-blockchain-conference", gallery: GALLERY.nbc },
         { t: "Y Combinator Startup School 2026", d: "入选参加 Y Combinator 在大通中心举办的两天大会，面向早期创业者和学生。", m: "旧金山 · 2026.07", href: "https://www.startupschool.org/", gallery: GALLERY.yc },
-        { t: "Dempsey 创业大赛 2026", d: "进入投资轮。", m: "太平洋西北 · 2026.05", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
+        { t: "Dempsey 创业大赛 2026", d: "进入投资轮。", m: "太平洋西北 · 2026.04", href: "https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/entrepreneurship-competitions/dempsey-startup-competition/", gallery: GALLERY.dempsey },
       ],
     },
     research: {
