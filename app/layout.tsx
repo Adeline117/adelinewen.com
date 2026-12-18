@@ -25,6 +25,17 @@ const cjk = localFont({
   display: "swap",
 });
 
+// Chinese section headings: Zhuque Fangsong cut to the title hanzi
+// (scripts/subset-zh-headings.py, a few KB). Fangsong stands in for the italic
+// the English headings use; Chinese has no true italic.
+const zhHead = localFont({
+  src: "./fonts/zhuque-fangsong-headings.woff2",
+  variable: "--font-zh-head",
+  weight: "400",
+  preload: false,
+  display: "swap",
+});
+
 const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
@@ -110,7 +121,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${cjk.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${cjk.variable} ${zhHead.variable} ${mono.variable}`}>
       <body className="dark" suppressHydrationWarning>
         <Lamp />
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />

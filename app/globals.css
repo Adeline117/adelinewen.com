@@ -257,7 +257,7 @@ nav .links button.active::after { transform: scaleX(1); }
 .sec h2::before { content: ""; display: block; width: 52px; height: 3px; background: var(--ink); margin-bottom: 32px; }
 .sec h2 { font-weight: 330; font-size: clamp(46px, 7vw, 118px); line-height: 0.92; letter-spacing: -0.03em; font-style: italic; }
 /* Chinese has no true italic: its headings stay upright */
-:lang(zh) .sec h2 { font-style: normal; }
+:lang(zh) .sec h2 { font-style: normal; font-family: var(--font-fraunces), var(--font-zh-head), var(--font-cjk), serif; } /* Fangsong in place of italic: Chinese has none */
 /* CJK has no italic convention — synthetic obliques distort hanzi. In the ZH
    locale the accent word carries weight instead of slant. (Cover stays Latin.) */
 /* hanzi set tight: Latin display tracking crushes them, wide caps tracking spaces them into "关 于" */
