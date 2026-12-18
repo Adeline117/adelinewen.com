@@ -31,7 +31,7 @@ export const GALLERY = {
     { src: "/photos/nbc/05.jpg", w: 1080, h: 720, alt: ["Adeline at the lectern, smiling", "讲台旁微笑的 Adeline"] },
     { src: "/photos/nbc/06.jpg", w: 1080, h: 720, alt: ["Adeline asking a question from the audience", "Adeline 在观众席提问"] },
     { src: "/photos/nbc/07.jpg", w: 1080, h: 720, alt: ["Adeline talking with attendees at the break", "茶歇时，Adeline 和参会者交谈"] },
-    { src: "/photos/nbc/08.jpg", w: 1080, h: 720, alt: ["Adeline with a fellow attendee at NTU Graduate College", "Adeline 和一位参会者在南洋理工研究生院前"] },
+    { src: "/photos/nbc/08.jpg", w: 1080, h: 720, alt: ["Adeline with her PI, Prof. Wei Cai, at NTU Graduate College", "Adeline 和导师 Wei Cai 教授在南洋理工研究生院前"] },
     { src: "/photos/nbc/09.jpg", w: 1080, h: 720, alt: ["Adeline at the NTU Graduate College sign", "Adeline 在南洋理工研究生院标志前"] },
     { src: "/photos/nbc/10.jpg", w: 1080, h: 720, alt: ["Singapore’s skyline at night across Marina Bay", "夜晚滨海湾对岸的新加坡天际线"] },
     { src: "/photos/nbc/11.jpg", w: 1080, h: 720, alt: ["Conference attendees on an evening river boat", "参会者夜游新加坡河"] },
@@ -56,7 +56,7 @@ export const GALLERY = {
     { src: "/photos/yc/05.jpg", w: 540, h: 720, live: "/photos/yc/05.mp4", alt: ["Sam Altman’s fireside chat on the big screen above the stage", "舞台上方大屏里 Sam Altman 的炉边对谈"] },
   ],
   dempsey: [
-    { src: "/photos/dempsey/01.jpg", w: 1134, h: 720, alt: ["Adeline and a teammate at the Arena booth", "Adeline 和队友在 Arena 展位"] },
+    { src: "/photos/dempsey/01.jpg", w: 1134, h: 720, alt: ["Adeline and her teammate Ella at the Arena booth", "Adeline 和队友 Ella 在 Arena 展位"] },
     { src: "/photos/dempsey/02.jpg", w: 1053, h: 720, alt: ["Adeline walking a visitor through the Arena one-pager", "Adeline 给来访者讲解 Arena 单页"] },
     { src: "/photos/dempsey/03.jpg", w: 960, h: 720, alt: ["Adeline talking with a visitor at the showcase", "Adeline 在展会上和来访者交流"] },
     { src: "/photos/dempsey/04.jpg", w: 557, h: 720, alt: ["The Arena poster: problem, solution, market and team", "Arena 海报：问题、方案、市场和团队"] },
