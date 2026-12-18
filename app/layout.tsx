@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://adelinewen.com"),
   title: "Adeline Wen",
   description:
-    "Adeline Wen: research assistant at the UW CAIS Lab working on airdrop Sybil detection, and independent developer of arenafi.org, a crypto trader ranking.",
+    "Adeline Wen: research assistant at the UW CAIs Lab working on airdrop Sybil detection, and independent developer of arenafi.org, a crypto trader ranking.",
   keywords: [
     "Adeline Wen",
     "blockchain research",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Adeline Wen",
     description:
-      "UW CAIS Lab · independent developer of arenafi.org · blockchain and decentralized-AI research.",
+      "UW CAIs Lab · independent developer of arenafi.org · blockchain and decentralized-AI research.",
     url: "https://adelinewen.com",
     siteName: "adelinewen.com",
     locale: "en_US",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     creator: "@adewen7",
     title: "Adeline Wen",
-    description: "UW CAIS Lab · independent developer of arenafi.org · blockchain & decentralized-AI research.",
+    description: "UW CAIs Lab · independent developer of arenafi.org · blockchain & decentralized-AI research.",
   },
 };
 
@@ -94,12 +94,12 @@ const personLd = {
   "@type": "Person",
   name: "Adeline Wen",
   url: "https://adelinewen.com",
-  jobTitle: "Undergraduate Research Assistant, UW CAIS Lab",
+  jobTitle: "Undergraduate Research Assistant, UW CAIs Lab",
   description:
-    "Economics undergraduate at the University of Washington, research assistant at the UW CAIS Lab working on airdrop Sybil detection (HasciDB), and independent developer of Arena (arenafi.org).",
+    "Economics undergraduate at the University of Washington, research assistant at the UW CAIs Lab working on airdrop Sybil detection (HasciDB), and independent developer of Arena (arenafi.org).",
   image: "https://adelinewen.com/photos/nbc/05.jpg",
   affiliation: { "@type": "CollegeOrUniversity", name: "University of Washington", url: "https://www.washington.edu/" },
-  memberOf: { "@type": "ResearchOrganization", name: "UW CAIS Lab (Collective, AI, and Interactive Systems)", url: "https://sites.uw.edu/weicaics/" },
+  memberOf: { "@type": "ResearchOrganization", name: "UW CAIs Lab (Collective, AI, and Interactive Systems)", url: "https://sites.uw.edu/weicaics/" },
   homeLocation: { "@type": "Place", name: "Seattle, WA" },
   knowsAbout: ["Sybil detection", "Airdrops", "Blockchain", "Decentralized AI", "Crypto markets", "Economics"],
   worksFor: { "@type": "Organization", name: "Arena", url: "https://arenafi.org" },

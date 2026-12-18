@@ -4,12 +4,12 @@ import Site from "@/components/Site";
 export const metadata: Metadata = {
   title: "Adeline Wen",
   description:
-    "Adeline Wen，华盛顿大学 CAIS 实验室本科研究助理，arenafi.org 独立开发者。研究区块链、去中心化 AI 和空投 Sybil 检测。",
+    "Adeline Wen，华盛顿大学 CAIs 实验室本科研究助理，arenafi.org 独立开发者。研究区块链、去中心化 AI 和空投 Sybil 检测。",
   alternates: { canonical: "/zh", languages: { en: "/", zh: "/zh", "x-default": "/" } },
   openGraph: {
     title: "Adeline Wen",
     description:
-      "华盛顿大学 CAIS 实验室本科研究助理，arenafi.org 独立开发者。区块链与去中心化 AI 研究。",
+      "华盛顿大学 CAIs 实验室本科研究助理，arenafi.org 独立开发者。区块链与去中心化 AI 研究。",
     url: "https://adelinewen.com/zh",
     siteName: "adelinewen.com",
     locale: "zh_CN",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     creator: "@adewen7",
     title: "Adeline Wen",
-    description: "华盛顿大学 CAIS 实验室研究助理，arenafi.org 独立开发者。",
+    description: "华盛顿大学 CAIs 实验室研究助理，arenafi.org 独立开发者。",
   },
 };
 
